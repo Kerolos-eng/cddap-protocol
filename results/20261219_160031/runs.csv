@@ -1,0 +1,21 @@
+scenario,run,seed,netem,execution_divergence_ms,target_error_ms,calculated_clock_offset_ms,rtt_variance_ms2,deadline_miss_count,late_executed_count,executed_count,result
+baseline,1,101,none,1.021,1.147,0.013,0.004,0,0,200,PASS
+baseline,2,102,none,1.163,1.172,0.02,0.01,0,0,200,PASS
+baseline,3,103,none,1.065,1.152,0.013,0.011,0,0,200,PASS
+baseline,4,104,none,1.12,1.16,0.015,0.008,0,0,200,PASS
+baseline,5,105,none,1.088,1.499,0.016,0.006,0,0,200,PASS
+symmetric_delay,1,101,tc qdisc replace dev lo root netem delay 50ms seed 101,1.074,1.478,0.017,0.019,0,0,200,PASS
+symmetric_delay,2,102,tc qdisc replace dev lo root netem delay 50ms seed 102,1.159,1.212,0.02,0.023,0,0,200,PASS
+symmetric_delay,3,103,tc qdisc replace dev lo root netem delay 50ms seed 103,1.102,1.106,0.022,0.152,0,0,200,PASS
+symmetric_delay,4,104,tc qdisc replace dev lo root netem delay 50ms seed 104,1.322,1.338,0.043,0.153,0,0,200,PASS
+symmetric_delay,5,105,tc qdisc replace dev lo root netem delay 50ms seed 105,1.419,1.403,0.143,0.099,0,0,200,PASS
+high_jitter,1,101,tc qdisc replace dev lo root netem delay 40ms 20ms seed 101,19.356,12.814,1.395,267.627,0,0,200,PASS
+high_jitter,2,102,tc qdisc replace dev lo root netem delay 40ms 20ms seed 102,19.246,11.839,1.277,271.917,0,0,200,PASS
+high_jitter,3,103,tc qdisc replace dev lo root netem delay 40ms 20ms seed 103,18.758,13.253,2.092,251.544,0,0,200,PASS
+high_jitter,4,104,tc qdisc replace dev lo root netem delay 40ms 20ms seed 104,19.011,11.232,0.746,270.084,0,0,200,PASS
+high_jitter,5,105,tc qdisc replace dev lo root netem delay 40ms 20ms seed 105,17.518,12.604,0.605,270.749,0,0,200,PASS
+bursty_loss,1,101,tc qdisc replace dev lo root netem loss 5% 10% seed 101,1.373,1.73,0.022,0.042,0,0,200,PASS
+bursty_loss,2,102,tc qdisc replace dev lo root netem loss 5% 10% seed 102,1.313,1.401,0.016,0.009,0,0,200,PASS
+bursty_loss,3,103,tc qdisc replace dev lo root netem loss 5% 10% seed 103,1.382,1.405,0.064,0.081,0,0,200,PASS
+bursty_loss,4,104,tc qdisc replace dev lo root netem loss 5% 10% seed 104,1.639,1.651,0.018,0.024,0,0,200,PASS
+bursty_loss,5,105,tc qdisc replace dev lo root netem loss 5% 10% seed 105,3.071,3.301,0.017,0.059,0,0,200,PASS

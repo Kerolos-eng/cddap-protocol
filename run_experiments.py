@@ -3,14 +3,17 @@ import csv
 import json
 import os
 import platform
+import shutil
 import statistics
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 LINUX = platform.system() == "Linux"
+MEMORY_DIR = "/dev/shm" if LINUX else None
 CLIENTS = [1, 2, 3, 4]
 PORT = 5000
 SEEDS = [101, 102, 103, 104, 105]
@@ -68,7 +71,7 @@ def start_server(run_dir, commands):
         "--log", str(log), "--summary", str(run_dir / "server_summary.csv")], run_dir)
     while not (log.exists() and "server_started" in log.read_text()):
         if server.poll() is not None:
-            raise RuntimeError(f"server did not start, see {run_dir / 'errors.txt'}")
+            raise RuntimeError("server did not start, see errors.txt in the results folder")
         time.sleep(0.1)
     return server
 
@@ -104,6 +107,15 @@ def run_once(run_dir, netem, seed, commands, capture_packets):
             stop(process)
         remove_netem()
     return netem_command
+
+
+def run_in_memory(run_dir, netem, seed, commands, capture_packets):
+    with tempfile.TemporaryDirectory(dir=MEMORY_DIR) as temp:
+        try:
+            return run_once(Path(temp), netem, seed, commands, capture_packets)
+        finally:
+            for file in Path(temp).iterdir():
+                shutil.copyfile(file, run_dir / file.name)
 
 
 def read_events(run_dir, client_id):
@@ -212,8 +224,8 @@ def run_scenario(name, out_dir, runs, commands):
         seed = SEEDS[run - 1]
         run_dir = out_dir / name / f"run{run}_seed{seed}"
         run_dir.mkdir(parents=True)
-        netem_command = run_once(run_dir, scenario["netem"], seed, commands,
-                                 LINUX and run <= PCAP_RUNS)
+        netem_command = run_in_memory(run_dir, scenario["netem"], seed, commands,
+                                      LINUX and run <= PCAP_RUNS)
         logs = {client_id: read_events(run_dir, client_id) for client_id in CLIENTS}
         per_command, syncs = command_rows(logs, commands), sync_rows(logs)
         write_csv(run_dir / "commands.csv", per_command)
