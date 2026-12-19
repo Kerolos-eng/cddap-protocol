@@ -1,20 +1,37 @@
-# Task 2 — Server & Protocol (SyncTech v1)
+# Phase 2 — CDDAP client, server, and protocol
 
-This branch extends the Phase 1 `SYNC_REQ` / `SYNC_REPLY` wire protocol with deadline commands and confirmations. **Keep the original `client.py` unchanged.** The Phase 1 client only synchronizes once and exits; it cannot yet execute commands. Full end-to-end timing tests require the client developer's Phase 2 client.
+Phase 2 extends the Phase 1 `SYNC_REQ` / `SYNC_REPLY` protocol with clock-offset estimation, scheduled `EXECUTE_AT` commands, and `ACTION_CONFIRM` packets. Clients periodically synchronize, maintain a rolling offset estimate, buffer future deadlines, execute each command ID at most once, drop commands received after their deadline, repeat confirmations for loss tolerance (the server deduplicates them), and write execution/synchronization telemetry.
 
 ## Files
 - `protocol.py` — 13-byte header, strict validation, `EXECUTE_AT` and `ACTION_CONFIRM` helpers, 256-byte packet limit.
 - `server.py` — UDP coordinator, four-client registration, Sync Reply, 50 scheduled command IDs, 500 ms lead, 3 identical datagrams per client separated by 20 ms, deduplicated confirmations, JSONL logs, CSV summary.
-- `test_server_protocol.py` — standard-library tests, including 50-command simulation with four independent simulated responders.
+- `client.py` — periodic four-timestamp clock synchronization, rolling offset/RTT estimation, deadline buffering/execution, late-packet rejection, duplicate suppression, and confirmation sending.
+- `test_server_protocol.py` and `test_client.py` — unit tests plus a real loopback run of four clients receiving and confirming commands.
 
-## Run on Windows
+## Run locally
 
-```powershell
-python -m unittest -v test_server_protocol.py
+Run the full test suite:
+
+```sh
+python -m unittest -v
+```
+
+Start the server in one terminal:
+
+```sh
 python server.py --clients 4 --commands 50 --lead-ms 500 --spacing-ms 20 --interval-ms 800
 ```
 
-The server waits for four clients to register using `SYNC_REQ`. The existing Phase 1 `client.py` sends one sync request and then exits. Running it four times will register stale addresses, **not** complete an end-to-end run. Use the simulation in `test_server_protocol.py` until the member implementing the Phase 2 client has integrated continuous sync, scheduling and confirmation.
+In four other terminals, launch one client per unique ID:
+
+```sh
+python client.py 1 --host 127.0.0.1 --port 5000 --commands 50
+python client.py 2 --host 127.0.0.1 --port 5000 --commands 50
+python client.py 3 --host 127.0.0.1 --port 5000 --commands 50
+python client.py 4 --host 127.0.0.1 --port 5000 --commands 50
+```
+
+The server waits for all four IDs to register. Each client exits after its requested number of commands or when `--max-runtime-s` expires. Client logs default to `client_<id>_events.jsonl` and execution/summary metrics to `client_<id>_metrics.csv`; the server writes `server_events.jsonl` and `server_summary.csv`. For a remote server, bind it with `--host 0.0.0.0` and pass its reachable address to each client.
 
 To view CLI options: `python server.py --help`.
 
@@ -29,7 +46,7 @@ To view CLI options: `python server.py --help`.
 ## Measurement accuracy caveat
 The coordinator cannot infer reliable cross-machine execution divergence from uncorrected client wall-clock timestamps. For calibrated CSV metrics, supply `--offsets-csv offsets.csv` with columns `client_id,offset_us` (the latest offsets from each client). Without offsets, `server_summary.csv` leaves both the `divergence_ms` and the `max_abs_target_error_ms` fields blank and labels the row `uncalibrated_client_clocks`; raw values are retained in `server_events.jsonl`.
 
-For the **final** project, the client team should include its measured offset with each confirmation or expose a live offset update message, rather than relying on a fixed offsets CSV. In this task-2 branch, no unvalidated assumptions are made about that future interface. Clock synchronization and stable high-precision timing still require integration tests under `tc netem` on Linux. Wall-clock jumps and network asymmetry can degrade the estimate.
+Each client's metrics CSV contains the rolling offset used at execution and the estimated server-domain execution timestamp. The client also reports offset samples and RTT variance in JSONL. To produce calibrated server-side cross-client divergence, combine the clients' final `offset_us` values into `offsets.csv` (`client_id,offset_us`) and pass `--offsets-csv offsets.csv` to the server. Clock synchronization and stable high-precision timing still require the specified `tc netem` experiments on Linux; wall-clock jumps and network asymmetry can degrade the estimate.
 
 ## What this test does and does not prove
-The four integration tests run locally; one test has four simulated respondents acknowledge 50 commands. The simulation sends the deadline itself as the execution time to isolate server packet handling, so the resulting zero divergence is **not** experimental performance evidence. Tests do not prove ±5 ms baseline, ±15 ms symmetric-delay, ±25 ms high-jitter, or burst-loss acceptance criteria.
+The server test includes a 50-command simulated-response test; the client integration test runs four actual client instances against a local server for 50 commands and checks unique execution, confirmations, and generated metrics. These local tests are not experimental evidence for the ±5 ms baseline, ±15 ms symmetric-delay, ±25 ms high-jitter, or burst-loss acceptance criteria. Run and retain separate `tc netem` logs/pcaps for those scenarios.
