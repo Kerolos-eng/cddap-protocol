@@ -54,26 +54,27 @@ def start_capture(run_dir):
     return capture
 
 
-def start_python(script, args, run_dir):
-    with open(run_dir / "console.txt", "a") as console:
-        return subprocess.Popen([sys.executable, str(HERE / script)] + args,
-                                stdout=console, stderr=console)
+def start_python(module, args, run_dir):
+    code = f"import logging, {module}; logging.disable(logging.INFO); {module}.main()"
+    with open(run_dir / "errors.txt", "a") as errors:
+        return subprocess.Popen([sys.executable, "-c", code] + args,
+                                cwd=HERE, stdout=errors, stderr=errors)
 
 
 def start_server(run_dir, commands):
     log = run_dir / "server_events.jsonl"
-    server = start_python("server.py", [
+    server = start_python("server", [
         "--port", str(PORT), "--clients", str(len(CLIENTS)), "--commands", str(commands),
         "--log", str(log), "--summary", str(run_dir / "server_summary.csv")], run_dir)
     while not (log.exists() and "server_started" in log.read_text()):
         if server.poll() is not None:
-            raise RuntimeError(f"server did not start, see {run_dir / 'console.txt'}")
+            raise RuntimeError(f"server did not start, see {run_dir / 'errors.txt'}")
         time.sleep(0.1)
     return server
 
 
 def start_client(client_id, run_dir, commands):
-    return start_python("client.py", [
+    return start_python("client", [
         str(client_id), "--port", str(PORT), "--commands", str(commands),
         "--sync-interval-ms", str(SYNC_INTERVAL_MS),
         "--log", str(run_dir / f"client_{client_id}_events.jsonl"),
