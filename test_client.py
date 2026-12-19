@@ -22,7 +22,7 @@ class OffsetEstimatorTests(unittest.TestCase):
         estimator.add_exchange(2_000_000, 2_010_200, 2_012_200, 2_004_200)
         estimator.add_exchange(3_000_000, 3_010_400, 3_012_400, 3_004_400)
         self.assertEqual(estimator.sample_count, 2)
-        self.assertAlmostEqual(estimator.offset_us, 9_150)
+        self.assertAlmostEqual(estimator.offset_us, 9_100)
         self.assertAlmostEqual(estimator.rtt_variance_us2, 10_000)
 
     def test_negative_rtt_rejected(self):
@@ -56,6 +56,22 @@ class ClientPacketHandlingTests(unittest.TestCase):
             client.handle_execute_at(packet)
             self.assertEqual(len(client.pending), 1)
             self.assertIn(9, client.seen_commands)
+
+    def test_command_before_first_sync_can_be_retried_after_sync(self):
+        with tempfile.TemporaryDirectory() as folder:
+            client = CDDAPClient(1, expected_commands=1,
+                                 log_path=Path(folder) / "events.jsonl",
+                                 metrics_path=Path(folder) / "metrics.csv")
+            packet = {"client_id": 0, "seq": 1, "timestamp": now_us() + 1_000_000,
+                      "command": 1, "payload": b""}
+            client.handle_execute_at(packet)
+            self.assertNotIn(1, client.seen_commands)
+            self.assertEqual(client.deadline_miss_count, 1)
+
+            client.estimator.add_exchange(1_000, 1_000, 1_000, 1_000)
+            client.handle_execute_at(packet)
+            self.assertIn(1, client.seen_commands)
+            self.assertIn(1, client.pending)
 
 
 class FourClientEndToEndTests(unittest.TestCase):

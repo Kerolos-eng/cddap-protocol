@@ -48,7 +48,11 @@ class OffsetEstimator:
 
     @property
     def offset_us(self) -> float | None:
-        return sum(item[1] for item in self.samples) / len(self.samples) if self.samples else None
+        if not self.samples:
+            return None
+        best_samples = sorted(self.samples, key=lambda item: item[0])
+        best_half = best_samples[:max(1, len(best_samples) // 2)]
+        return sum(item[1] for item in best_half) / len(best_half)
 
     @property
     def latest_rtt_us(self) -> float | None:
@@ -156,13 +160,13 @@ class CDDAPClient:
         if command_id in self.seen_commands:
             self.log("duplicate_command", command_id=command_id)
             return
-        self.seen_commands.add(command_id)
         offset = self.estimator.offset_us
         if offset is None:
             self.deadline_miss_count += 1
             self.log("deadline_miss", command_id=command_id, reason="not_synchronized",
                      deadline_server_us=message["timestamp"])
             return
+        self.seen_commands.add(command_id)
         server_now = now_us() + offset
         if message["timestamp"] <= server_now:
             self.deadline_miss_count += 1
