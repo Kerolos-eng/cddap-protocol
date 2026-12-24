@@ -1,4 +1,4 @@
-"""CDDAP phase-2 client: synchronize clocks and execute UDP deadlines.
+"""CDDAP v2 client: synchronize clocks and execute UDP deadlines.
 
 Example: python client.py 1 --host 127.0.0.1 --port 5000 --commands 50
 The action is a safe simulation hook; replace execute_action() when integrating
@@ -234,8 +234,10 @@ class CDDAPClient:
                      target_error_ms=round(target_error_ms, 3), offset_us=round(offset, 3))
             try:
                 assert self.sock is not None
-                confirmation = pack_action_confirm(self.client_id, item.command_id,
-                                                   local_execution_us, item.action)
+                confirmation = pack_action_confirm(
+                    self.client_id, item.command_id, local_execution_us,
+                    offset_us=offset, command=item.action,
+                )
                 # Repeated confirmations are safe: the server counts one result
                 # per (client_id, command_id) and logs subsequent copies as duplicates.
                 for copy_index in range(1, 4):

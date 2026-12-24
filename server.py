@@ -1,12 +1,11 @@
-"""SyncTech v1 server: clock authority, scheduled UDP command dispatcher.
+"""CDDAP v2 server: clock authority, scheduled UDP command dispatcher.
 
 Run: python server.py --clients 4 --commands 50 --log server_events.jsonl
 
-The server retains the Phase 1 SYNC_REQ/SYNC_REPLY behavior, discovers clients
-from their SYNC_REQ datagrams, and sends three copies of each EXECUTE_AT with
-20 ms spacing. Confirmation times are NOT blindly compared across clocks:
-clients' offsets must be provided via --offsets-csv for calibrated divergence.
-Without that, the reported range is explicitly labelled as raw/unverified.
+The server retains the SYNC_REQ/SYNC_REPLY exchange, discovers clients from
+their sync requests, and sends three copies of each EXECUTE_AT with 20 ms
+spacing. CDDAP v2 confirmations include the client's signed clock-offset
+estimate so the server can report timing in its own estimated clock domain.
 """
 from __future__ import annotations
 
@@ -32,7 +31,14 @@ LOGGER = logging.getLogger("synctech.server")
 class CommandRecord:
     deadline_us: int
     action: int
-    confirmations: dict[int, int] = field(default_factory=dict)
+    confirmations: dict[int, Confirmation] = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class Confirmation:
+    local_execution_us: int
+    offset_us: int
+    estimated_server_execution_us: int
 
 
 class SyncTechServer:
@@ -41,7 +47,6 @@ class SyncTechServer:
                  lead_ms: int = 500, spacing_ms: int = 20,
                  interval_ms: int = 800, registration_timeout: float = 30.0,
                  confirmation_timeout: float = 2.0,
-                 offsets_us: dict[int, float] | None = None,
                  log_path: str = "server_events.jsonl",
                  summary_path: str = "server_summary.csv") -> None:
         if client_count < 4:
@@ -59,7 +64,6 @@ class SyncTechServer:
         self.lead_ms, self.spacing_ms, self.interval_ms = lead_ms, spacing_ms, interval_ms
         self.registration_timeout = registration_timeout
         self.confirmation_timeout = confirmation_timeout
-        self.offsets_us = offsets_us or {}
         self.log_path, self.summary_path = Path(log_path), Path(summary_path)
         self.peers: dict[int, tuple[str, int]] = {}
         self.records: dict[int, CommandRecord] = {}
@@ -119,9 +123,14 @@ class SyncTechServer:
             if client_id in record.confirmations:
                 self.log("duplicate_confirmation", client_id=client_id, command_id=msg["seq"])
                 return
-            record.confirmations[client_id] = msg["timestamp"]
+            (offset_us,) = struct.unpack("!q", msg["payload"])
+            estimated_server_us = msg["timestamp"] + offset_us
+            record.confirmations[client_id] = Confirmation(
+                msg["timestamp"], offset_us, estimated_server_us,
+            )
             self.log("confirmation", client_id=client_id, command_id=msg["seq"],
-                     client_execution_us=msg["timestamp"])
+                     client_execution_us=msg["timestamp"], offset_us=offset_us,
+                     estimated_server_execution_us=estimated_server_us)
         else:
             self.log("unexpected_message", type=TYPE_NAMES[msg_type])
 
@@ -156,32 +165,32 @@ class SyncTechServer:
         with self.summary_path.open("w", newline="", encoding="utf-8") as stream:
             writer = csv.DictWriter(stream, fieldnames=[
                 "command_id", "target_us", "received_count", "missing_count",
-                "divergence_ms", "max_abs_target_error_ms", "time_basis",
+                "divergence_ms", "max_abs_target_error_ms", "mean_offset_us", "time_basis",
             ])
             writer.writeheader()
             for command_id, record in sorted(self.records.items()):
-                stamps = record.confirmations
-                # offset = server_clock - client_clock, so server-domain time is
-                # local timestamp + offset.  The offsets are externally calibrated.
-                calibrated = all(i in self.offsets_us for i in stamps)
-                normal = {i: ts + self.offsets_us[i] for i, ts in stamps.items()} if calibrated else stamps
-                divergence = ((max(normal.values()) - min(normal.values())) / 1_000
-                              if len(normal) >= 2 else None)
-                target_error = (max(abs(ts - record.deadline_us) for ts in normal.values()) / 1_000
-                                if normal else None)
+                confirmations = record.confirmations
+                server_times = [value.estimated_server_execution_us
+                                for value in confirmations.values()]
+                offsets = [value.offset_us for value in confirmations.values()]
+                divergence = ((max(server_times) - min(server_times)) / 1_000
+                              if len(server_times) >= 2 else None)
+                target_error = (max(abs(ts - record.deadline_us) for ts in server_times) / 1_000
+                                if server_times else None)
                 writer.writerow({
                     "command_id": command_id, "target_us": record.deadline_us,
-                    "received_count": len(stamps),
-                    "missing_count": self.client_count - len(stamps),
-                    "divergence_ms": divergence if calibrated else "",
-                    "max_abs_target_error_ms": target_error if calibrated else "",
-                    "time_basis": "calibrated_server_clock" if calibrated else "uncalibrated_client_clocks",
+                    "received_count": len(confirmations),
+                    "missing_count": self.client_count - len(confirmations),
+                    "divergence_ms": divergence if divergence is not None else "",
+                    "max_abs_target_error_ms": target_error if target_error is not None else "",
+                    "mean_offset_us": sum(offsets) / len(offsets) if offsets else "",
+                    "time_basis": "client_reported_offset_estimate",
                 })
                 self.log("command_summary", command_id=command_id,
-                         confirmations=len(stamps),
-                         divergence_ms=divergence if calibrated else None,
-                         max_abs_target_error_ms=target_error if calibrated else None,
-                         calibrated=calibrated)
+                         confirmations=len(confirmations),
+                         divergence_ms=divergence,
+                         max_abs_target_error_ms=target_error,
+                         time_basis="client_reported_offset_estimate")
 
     def run(self) -> None:
         self.log_path.parent.mkdir(parents=True, exist_ok=True)
@@ -199,18 +208,8 @@ class SyncTechServer:
                 self.log("server_finished", command_count=self.command_count)
 
 
-def load_offsets(path: str | None) -> dict[int, float]:
-    if not path:
-        return {}
-    with open(path, newline="", encoding="utf-8") as stream:
-        rows = csv.DictReader(stream)
-        if not {"client_id", "offset_us"} <= set(rows.fieldnames or []):
-            raise ValueError("offset file requires client_id,offset_us columns")
-        return {int(row["client_id"]): float(row["offset_us"]) for row in rows}
-
-
 def main() -> None:
-    parser = argparse.ArgumentParser(description="SyncTech v1 UDP coordinator")
+    parser = argparse.ArgumentParser(description="CDDAP v2 UDP coordinator")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=5000)
     parser.add_argument("--clients", type=int, default=4)
@@ -220,7 +219,6 @@ def main() -> None:
     parser.add_argument("--interval-ms", type=int, default=800)
     parser.add_argument("--registration-timeout", type=float, default=30)
     parser.add_argument("--confirmation-timeout", type=float, default=2)
-    parser.add_argument("--offsets-csv")
     parser.add_argument("--log", default="server_events.jsonl")
     parser.add_argument("--summary", default="server_summary.csv")
     args = parser.parse_args()
@@ -231,7 +229,6 @@ def main() -> None:
         spacing_ms=args.spacing_ms, interval_ms=args.interval_ms,
         registration_timeout=args.registration_timeout,
         confirmation_timeout=args.confirmation_timeout,
-        offsets_us=load_offsets(args.offsets_csv),
         log_path=args.log, summary_path=args.summary,
     )
     try:
