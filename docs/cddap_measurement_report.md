@@ -2,7 +2,20 @@
 
 **Project:** CSE361 Computer Networks, Project 3 (CDDAP)  
 **Report date:** 25 December 2026  
-**Status:** Final submission package (video / OneDrive links pending team upload — see README.txt)
+**Status:** Final submission package (demo-video link pending team recording — see README.txt)
+
+## Submission links
+
+- **Code repository (GitHub):** https://github.com/Kerolos-eng/cddap-protocol
+- **Measurement data (public Google Drive folder, ZIP archive):**
+  https://drive.google.com/file/d/1TD5FlTv4S-7Cz3ktE9rDu3wUjxxP1X7z/view?usp=drivesdk
+  (folder: https://drive.google.com/drive/folders/1sNva3rd6jdGLGuLDNXdeCgectk3b3Lyy)
+- **Demo video (≤10 minutes):** TODO-TEAM — paste the verified public URL here and in `README.txt` before LMS upload.
+
+The same data folder is also committed in the repository under
+`results/20261225_relay_v2/`. If the LMS requires a OneDrive URL specifically,
+upload `CDDAP_v2_data_20261225_relay_v2.zip` to OneDrive and replace the Drive
+URL above and in `README.txt` with that link.
 
 The current v2 prototype passed all 19 automated tests and all 20 profile-specific checks in its new five-run-per-profile relay evaluation. Baseline and delay/jitter runs completed all 200 client-command pairs per run. The burst-loss runs completed 176–199 of 200 pairs. They recorded no late executions, but no packet arrived after a deadline during those runs. A separate v2 integration test delays the command beyond its deadline after synchronization and verifies that clients drop it without execution or confirmation.
 
