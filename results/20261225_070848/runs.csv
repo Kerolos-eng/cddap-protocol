@@ -1,0 +1,21 @@
+scenario,run,seed,netem,execution_divergence_ms,target_error_ms,calculated_clock_offset_ms,rtt_variance_ms2,deadline_miss_count,late_executed_count,executed_count,completed,expected,result
+baseline,1,101,none,1.406,2.032,0.022,0.065,0,0,200,200,200,PASS
+baseline,2,102,none,1.134,1.413,0.03,0.081,0,0,200,200,200,PASS
+baseline,3,103,none,1.371,1.416,0.031,0.068,0,0,200,200,200,PASS
+baseline,4,104,none,1.562,1.799,0.037,0.111,0,0,200,200,200,PASS
+baseline,5,105,none,1.544,1.579,0.034,0.126,0,0,200,200,200,PASS
+symmetric_delay,1,101,tc qdisc replace dev lo root netem delay 50ms seed 101,1.468,1.521,0.055,0.152,0,0,200,200,200,PASS
+symmetric_delay,2,102,tc qdisc replace dev lo root netem delay 50ms seed 102,1.796,1.888,0.069,0.226,0,0,200,200,200,PASS
+symmetric_delay,3,103,tc qdisc replace dev lo root netem delay 50ms seed 103,1.437,1.701,0.108,0.201,0,0,200,200,200,PASS
+symmetric_delay,4,104,tc qdisc replace dev lo root netem delay 50ms seed 104,1.48,1.568,0.119,0.135,0,0,200,200,200,PASS
+symmetric_delay,5,105,tc qdisc replace dev lo root netem delay 50ms seed 105,1.354,1.452,0.078,0.194,0,0,200,200,200,PASS
+high_jitter,1,101,tc qdisc replace dev lo root netem delay 40ms 20ms seed 101,2.462,2.523,-0.522,286.118,0,0,200,200,200,PASS
+high_jitter,2,102,tc qdisc replace dev lo root netem delay 40ms 20ms seed 102,3.249,3.655,1.063,262.064,0,0,200,200,200,PASS
+high_jitter,3,103,tc qdisc replace dev lo root netem delay 40ms 20ms seed 103,3.712,3.931,-2.624,252.276,0,0,200,200,200,PASS
+high_jitter,4,104,tc qdisc replace dev lo root netem delay 40ms 20ms seed 104,3.296,3.522,-1.272,268.443,0,0,200,200,200,PASS
+high_jitter,5,105,tc qdisc replace dev lo root netem delay 40ms 20ms seed 105,4.175,4.237,0.799,261.403,0,0,200,200,200,PASS
+bursty_loss,1,101,tc qdisc replace dev lo root netem loss gemodel 0.526316% 10% 100% 0% seed 101,1.116,1.244,0.028,0.043,0,0,194,194,200,PASS
+bursty_loss,2,102,tc qdisc replace dev lo root netem loss gemodel 0.526316% 10% 100% 0% seed 102,1.129,1.224,0.027,0.017,0,0,198,198,200,PASS
+bursty_loss,3,103,tc qdisc replace dev lo root netem loss gemodel 0.526316% 10% 100% 0% seed 103,1.153,1.228,0.027,0.009,0,0,200,200,200,PASS
+bursty_loss,4,104,tc qdisc replace dev lo root netem loss gemodel 0.526316% 10% 100% 0% seed 104,1.146,1.207,0.033,0.016,0,0,190,190,200,PASS
+bursty_loss,5,105,tc qdisc replace dev lo root netem loss gemodel 0.526316% 10% 100% 0% seed 105,3.685,3.977,0.048,0.294,0,0,192,192,200,PASS

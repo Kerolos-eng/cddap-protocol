@@ -123,6 +123,50 @@ def remove_netem() -> None:
         _INSTALLED_QDISC = False
 
 
+def netem_available() -> bool:
+    """True if this kernel supports sch_netem (phase3 probe strategy).
+
+    Merged from phase3-netem (test_run_experiments_safety.py): refuse to
+    touch a foreign qdisc; probe with `qdisc replace`; on failure do NOT
+    delete root (nothing was installed); on success delete only the
+    temporary qdisc we installed and verify loopback is clean. This keeps
+    the same safety guarantees as probe_netem() with the call sequence
+    the phase3 tests assert.
+    """
+    global _INSTALLED_QDISC
+    if not LINUX:
+        return False
+    if shutil.which("tc") is None:
+        return False
+    if hasattr(os, "geteuid") and os.geteuid() != 0:
+        return False
+    cur = current_qdisc()
+    if cur and "noqueue" not in cur and "mq " not in cur:
+        return False
+    try:
+        r = subprocess.run(["tc", "qdisc", "replace", "dev", "lo", "root",
+                            "netem", "delay", "1ms"], capture_output=True)
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    if r.returncode != 0:
+        return False
+    _INSTALLED_QDISC = True
+    try:
+        d = subprocess.run(["tc", "qdisc", "del", "dev", "lo", "root"],
+                           capture_output=True, text=True)
+    finally:
+        _INSTALLED_QDISC = False
+    if d.returncode != 0:
+        raise RuntimeError(
+            "netem capability probe succeeded but its temporary qdisc "
+            f"could not be removed: {d.stderr.strip()}")
+    # Final cleanliness check mirrors phase3 ensure_clean_loopback_qdisc().
+    cur2 = current_qdisc()
+    if cur2 and "noqueue" not in cur2 and "mq " not in cur2:
+        raise RuntimeError("loopback qdisc not clean after netem probe")
+    return True
+
+
 # ------------------------------------------------------------------ processes
 def start_capture(run_dir: Path, port: int):
     cmd = ["tcpdump", "-i", "lo", "-U",
