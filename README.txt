@@ -10,7 +10,6 @@ This file holds the two submission links (fill in before uploading to LMS):
   Data link (all measurement data / pcaps / logs) — Google Drive (public):
     https://drive.google.com/file/d/1O7tTkuqn5FNIQPXwoswSS6wTRZSMu4tS/view?usp=drivesdk
     (CDDAP_v2_all_data_netem_relay.zip — netem + relay + extra trials)
-    Relay-only archive: https://drive.google.com/file/d/1TD5FlTv4S-7Cz3ktE9rDu3wUjxxP1X7z/view?usp=drivesdk
     Folder: https://drive.google.com/drive/folders/1sNva3rd6jdGLGuLDNXdeCgectk3b3Lyy
     (If the LMS asks for a OneDrive link specifically, upload the same
     CDDAP_v2_all_data_netem_relay.zip there and replace the URL above.)
