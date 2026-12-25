@@ -4,6 +4,15 @@
 **Report date:** 25 December 2026  
 **Status:** Final submission package (demo-video link pending team recording — see README.txt)
 
+**Team — Sync Tech V2:**
+
+| Name | Student ID |
+|---|---|
+| Mohamed Tamer Mohamed | 22P0243 |
+| Yehia Ahmed Fathy | 23P0337 |
+| Ahmed Mohamed Nagy | 24P0480 |
+| Kerolos Ayman Naiem | 24P0298 |
+
 ## Submission links
 
 - **Code repository (GitHub):** https://github.com/Kerolos-eng/cddap-protocol
