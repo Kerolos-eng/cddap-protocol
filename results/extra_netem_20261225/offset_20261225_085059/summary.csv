@@ -1,0 +1,5 @@
+client,injected_clock_error_ms,expected_offset_ms,calculated_offset_ms(last 10 samples mean),estimation_error_ms,worst_target_error_ms,executed
+1,120.0,-120.0,-119.867,0.133,1.306,50
+2,-80.0,80.0,79.998,-0.002,1.407,50
+3,0.0,0.0,0.026,0.026,1.454,50
+4,30.0,-30.0,-29.996,0.004,1.472,50

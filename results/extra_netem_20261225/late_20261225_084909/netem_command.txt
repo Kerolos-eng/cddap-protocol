@@ -1,0 +1,1 @@
+tc qdisc replace dev lo root netem delay 350ms

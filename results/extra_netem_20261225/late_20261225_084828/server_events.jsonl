@@ -1,0 +1,415 @@
+{"ts_us":1798181309120229,"event":"server_started","host":"127.0.0.1","port":5000}
+{"ts_us":1798181309577881,"event":"rx","type":"SYNC_REQ","client_id":3,"seq":1,"from_addr":"('127.0.0.1', 49643)"}
+{"ts_us":1798181309578106,"event":"sync_reply","client_id":3,"seq":1,"server_receive_us":1798181309577826,"server_send_us":1798181309578014}
+{"ts_us":1798181309578196,"event":"rx","type":"SYNC_REQ","client_id":1,"seq":1,"from_addr":"('127.0.0.1', 60273)"}
+{"ts_us":1798181309578265,"event":"sync_reply","client_id":1,"seq":1,"server_receive_us":1798181309578177,"server_send_us":1798181309578230}
+{"ts_us":1798181309581903,"event":"rx","type":"SYNC_REQ","client_id":4,"seq":1,"from_addr":"('127.0.0.1', 57162)"}
+{"ts_us":1798181309582073,"event":"sync_reply","client_id":4,"seq":1,"server_receive_us":1798181309581861,"server_send_us":1798181309582011}
+{"ts_us":1798181309582147,"event":"rx","type":"SYNC_REQ","client_id":2,"seq":1,"from_addr":"('127.0.0.1', 52597)"}
+{"ts_us":1798181309582202,"event":"sync_reply","client_id":2,"seq":1,"server_receive_us":1798181309582134,"server_send_us":1798181309582176}
+{"ts_us":1798181309582240,"event":"registration_complete","client_ids":[1,2,3,4]}
+{"ts_us":1798181309582319,"event":"command_sent","command_id":1,"client_id":1,"copy":1,"deadline_us":1798181309882271}
+{"ts_us":1798181309582362,"event":"command_sent","command_id":1,"client_id":2,"copy":1,"deadline_us":1798181309882271}
+{"ts_us":1798181309582396,"event":"command_sent","command_id":1,"client_id":3,"copy":1,"deadline_us":1798181309882271}
+{"ts_us":1798181309582427,"event":"command_sent","command_id":1,"client_id":4,"copy":1,"deadline_us":1798181309882271}
+{"ts_us":1798181309603250,"event":"command_sent","command_id":1,"client_id":1,"copy":2,"deadline_us":1798181309882271}
+{"ts_us":1798181309603381,"event":"command_sent","command_id":1,"client_id":2,"copy":2,"deadline_us":1798181309882271}
+{"ts_us":1798181309603426,"event":"command_sent","command_id":1,"client_id":3,"copy":2,"deadline_us":1798181309882271}
+{"ts_us":1798181309603461,"event":"command_sent","command_id":1,"client_id":4,"copy":2,"deadline_us":1798181309882271}
+{"ts_us":1798181309624124,"event":"command_sent","command_id":1,"client_id":1,"copy":3,"deadline_us":1798181309882271}
+{"ts_us":1798181309624253,"event":"command_sent","command_id":1,"client_id":2,"copy":3,"deadline_us":1798181309882271}
+{"ts_us":1798181309624297,"event":"command_sent","command_id":1,"client_id":3,"copy":3,"deadline_us":1798181309882271}
+{"ts_us":1798181309624331,"event":"command_sent","command_id":1,"client_id":4,"copy":3,"deadline_us":1798181309882271}
+{"ts_us":1798181310383361,"event":"command_sent","command_id":2,"client_id":1,"copy":1,"deadline_us":1798181310683240}
+{"ts_us":1798181310383493,"event":"command_sent","command_id":2,"client_id":2,"copy":1,"deadline_us":1798181310683240}
+{"ts_us":1798181310383541,"event":"command_sent","command_id":2,"client_id":3,"copy":1,"deadline_us":1798181310683240}
+{"ts_us":1798181310383577,"event":"command_sent","command_id":2,"client_id":4,"copy":1,"deadline_us":1798181310683240}
+{"ts_us":1798181310404108,"event":"command_sent","command_id":2,"client_id":1,"copy":2,"deadline_us":1798181310683240}
+{"ts_us":1798181310404249,"event":"command_sent","command_id":2,"client_id":2,"copy":2,"deadline_us":1798181310683240}
+{"ts_us":1798181310404299,"event":"command_sent","command_id":2,"client_id":3,"copy":2,"deadline_us":1798181310683240}
+{"ts_us":1798181310404335,"event":"command_sent","command_id":2,"client_id":4,"copy":2,"deadline_us":1798181310683240}
+{"ts_us":1798181310425018,"event":"command_sent","command_id":2,"client_id":1,"copy":3,"deadline_us":1798181310683240}
+{"ts_us":1798181310425106,"event":"command_sent","command_id":2,"client_id":2,"copy":3,"deadline_us":1798181310683240}
+{"ts_us":1798181310425132,"event":"command_sent","command_id":2,"client_id":3,"copy":3,"deadline_us":1798181310683240}
+{"ts_us":1798181310425149,"event":"command_sent","command_id":2,"client_id":4,"copy":3,"deadline_us":1798181310683240}
+{"ts_us":1798181310579106,"event":"rx","type":"SYNC_REQ","client_id":1,"seq":2,"from_addr":"('127.0.0.1', 60273)"}
+{"ts_us":1798181310579269,"event":"sync_reply","client_id":1,"seq":2,"server_receive_us":1798181310579071,"server_send_us":1798181310579216}
+{"ts_us":1798181310579332,"event":"rx","type":"SYNC_REQ","client_id":3,"seq":2,"from_addr":"('127.0.0.1', 49643)"}
+{"ts_us":1798181310579376,"event":"sync_reply","client_id":3,"seq":2,"server_receive_us":1798181310579321,"server_send_us":1798181310579355}
+{"ts_us":1798181310582893,"event":"rx","type":"SYNC_REQ","client_id":2,"seq":2,"from_addr":"('127.0.0.1', 52597)"}
+{"ts_us":1798181310583035,"event":"sync_reply","client_id":2,"seq":2,"server_receive_us":1798181310582857,"server_send_us":1798181310582984}
+{"ts_us":1798181310583094,"event":"rx","type":"SYNC_REQ","client_id":4,"seq":2,"from_addr":"('127.0.0.1', 57162)"}
+{"ts_us":1798181310583135,"event":"sync_reply","client_id":4,"seq":2,"server_receive_us":1798181310583084,"server_send_us":1798181310583115}
+{"ts_us":1798181311184565,"event":"command_sent","command_id":3,"client_id":1,"copy":1,"deadline_us":1798181311484446}
+{"ts_us":1798181311184689,"event":"command_sent","command_id":3,"client_id":2,"copy":1,"deadline_us":1798181311484446}
+{"ts_us":1798181311184733,"event":"command_sent","command_id":3,"client_id":3,"copy":1,"deadline_us":1798181311484446}
+{"ts_us":1798181311184848,"event":"command_sent","command_id":3,"client_id":4,"copy":1,"deadline_us":1798181311484446}
+{"ts_us":1798181311205602,"event":"command_sent","command_id":3,"client_id":1,"copy":2,"deadline_us":1798181311484446}
+{"ts_us":1798181311205735,"event":"command_sent","command_id":3,"client_id":2,"copy":2,"deadline_us":1798181311484446}
+{"ts_us":1798181311205781,"event":"command_sent","command_id":3,"client_id":3,"copy":2,"deadline_us":1798181311484446}
+{"ts_us":1798181311205814,"event":"command_sent","command_id":3,"client_id":4,"copy":2,"deadline_us":1798181311484446}
+{"ts_us":1798181311226239,"event":"command_sent","command_id":3,"client_id":1,"copy":3,"deadline_us":1798181311484446}
+{"ts_us":1798181311226367,"event":"command_sent","command_id":3,"client_id":2,"copy":3,"deadline_us":1798181311484446}
+{"ts_us":1798181311226409,"event":"command_sent","command_id":3,"client_id":3,"copy":3,"deadline_us":1798181311484446}
+{"ts_us":1798181311226440,"event":"command_sent","command_id":3,"client_id":4,"copy":3,"deadline_us":1798181311484446}
+{"ts_us":1798181311580023,"event":"rx","type":"SYNC_REQ","client_id":3,"seq":3,"from_addr":"('127.0.0.1', 49643)"}
+{"ts_us":1798181311580272,"event":"sync_reply","client_id":3,"seq":3,"server_receive_us":1798181311579984,"server_send_us":1798181311580203}
+{"ts_us":1798181311580370,"event":"rx","type":"SYNC_REQ","client_id":1,"seq":3,"from_addr":"('127.0.0.1', 60273)"}
+{"ts_us":1798181311580435,"event":"sync_reply","client_id":1,"seq":3,"server_receive_us":1798181311580352,"server_send_us":1798181311580402}
+{"ts_us":1798181311583837,"event":"rx","type":"SYNC_REQ","client_id":4,"seq":3,"from_addr":"('127.0.0.1', 57162)"}
+{"ts_us":1798181311587107,"event":"sync_reply","client_id":4,"seq":3,"server_receive_us":1798181311583795,"server_send_us":1798181311587001}
+{"ts_us":1798181311587260,"event":"rx","type":"SYNC_REQ","client_id":2,"seq":3,"from_addr":"('127.0.0.1', 52597)"}
+{"ts_us":1798181311587326,"event":"sync_reply","client_id":2,"seq":3,"server_receive_us":1798181311587238,"server_send_us":1798181311587295}
+{"ts_us":1798181311985510,"event":"command_sent","command_id":4,"client_id":1,"copy":1,"deadline_us":1798181312285364}
+{"ts_us":1798181311985654,"event":"command_sent","command_id":4,"client_id":2,"copy":1,"deadline_us":1798181312285364}
+{"ts_us":1798181311985704,"event":"command_sent","command_id":4,"client_id":3,"copy":1,"deadline_us":1798181312285364}
+{"ts_us":1798181311985745,"event":"command_sent","command_id":4,"client_id":4,"copy":1,"deadline_us":1798181312285364}
+{"ts_us":1798181312006568,"event":"command_sent","command_id":4,"client_id":1,"copy":2,"deadline_us":1798181312285364}
+{"ts_us":1798181312006747,"event":"command_sent","command_id":4,"client_id":2,"copy":2,"deadline_us":1798181312285364}
+{"ts_us":1798181312006832,"event":"command_sent","command_id":4,"client_id":3,"copy":2,"deadline_us":1798181312285364}
+{"ts_us":1798181312006877,"event":"command_sent","command_id":4,"client_id":4,"copy":2,"deadline_us":1798181312285364}
+{"ts_us":1798181312027417,"event":"command_sent","command_id":4,"client_id":1,"copy":3,"deadline_us":1798181312285364}
+{"ts_us":1798181312027568,"event":"command_sent","command_id":4,"client_id":2,"copy":3,"deadline_us":1798181312285364}
+{"ts_us":1798181312027622,"event":"command_sent","command_id":4,"client_id":3,"copy":3,"deadline_us":1798181312285364}
+{"ts_us":1798181312027662,"event":"command_sent","command_id":4,"client_id":4,"copy":3,"deadline_us":1798181312285364}
+{"ts_us":1798181312580485,"event":"rx","type":"SYNC_REQ","client_id":1,"seq":4,"from_addr":"('127.0.0.1', 60273)"}
+{"ts_us":1798181312580577,"event":"sync_reply","client_id":1,"seq":4,"server_receive_us":1798181312580463,"server_send_us":1798181312580546}
+{"ts_us":1798181312580610,"event":"rx","type":"SYNC_REQ","client_id":3,"seq":4,"from_addr":"('127.0.0.1', 49643)"}
+{"ts_us":1798181312580634,"event":"sync_reply","client_id":3,"seq":4,"server_receive_us":1798181312580604,"server_send_us":1798181312580622}
+{"ts_us":1798181312585228,"event":"rx","type":"SYNC_REQ","client_id":2,"seq":4,"from_addr":"('127.0.0.1', 52597)"}
+{"ts_us":1798181312585338,"event":"sync_reply","client_id":2,"seq":4,"server_receive_us":1798181312585199,"server_send_us":1798181312585299}
+{"ts_us":1798181312585379,"event":"rx","type":"SYNC_REQ","client_id":4,"seq":4,"from_addr":"('127.0.0.1', 57162)"}
+{"ts_us":1798181312585403,"event":"sync_reply","client_id":4,"seq":4,"server_receive_us":1798181312585372,"server_send_us":1798181312585391}
+{"ts_us":1798181312786218,"event":"command_sent","command_id":5,"client_id":1,"copy":1,"deadline_us":1798181313086093}
+{"ts_us":1798181312786350,"event":"command_sent","command_id":5,"client_id":2,"copy":1,"deadline_us":1798181313086093}
+{"ts_us":1798181312786399,"event":"command_sent","command_id":5,"client_id":3,"copy":1,"deadline_us":1798181313086093}
+{"ts_us":1798181312786435,"event":"command_sent","command_id":5,"client_id":4,"copy":1,"deadline_us":1798181313086093}
+{"ts_us":1798181312807157,"event":"command_sent","command_id":5,"client_id":1,"copy":2,"deadline_us":1798181313086093}
+{"ts_us":1798181312807298,"event":"command_sent","command_id":5,"client_id":2,"copy":2,"deadline_us":1798181313086093}
+{"ts_us":1798181312807347,"event":"command_sent","command_id":5,"client_id":3,"copy":2,"deadline_us":1798181313086093}
+{"ts_us":1798181312807384,"event":"command_sent","command_id":5,"client_id":4,"copy":2,"deadline_us":1798181313086093}
+{"ts_us":1798181312827899,"event":"command_sent","command_id":5,"client_id":1,"copy":3,"deadline_us":1798181313086093}
+{"ts_us":1798181312828038,"event":"command_sent","command_id":5,"client_id":2,"copy":3,"deadline_us":1798181313086093}
+{"ts_us":1798181312828086,"event":"command_sent","command_id":5,"client_id":3,"copy":3,"deadline_us":1798181313086093}
+{"ts_us":1798181312828123,"event":"command_sent","command_id":5,"client_id":4,"copy":3,"deadline_us":1798181313086093}
+{"ts_us":1798181313581624,"event":"rx","type":"SYNC_REQ","client_id":1,"seq":5,"from_addr":"('127.0.0.1', 60273)"}
+{"ts_us":1798181313581789,"event":"sync_reply","client_id":1,"seq":5,"server_receive_us":1798181313581584,"server_send_us":1798181313581728}
+{"ts_us":1798181313581861,"event":"rx","type":"SYNC_REQ","client_id":3,"seq":5,"from_addr":"('127.0.0.1', 49643)"}
+{"ts_us":1798181313581912,"event":"sync_reply","client_id":3,"seq":5,"server_receive_us":1798181313581849,"server_send_us":1798181313581888}
+{"ts_us":1798181313585805,"event":"rx","type":"SYNC_REQ","client_id":4,"seq":5,"from_addr":"('127.0.0.1', 57162)"}
+{"ts_us":1798181313585982,"event":"sync_reply","client_id":4,"seq":5,"server_receive_us":1798181313585762,"server_send_us":1798181313585917}
+{"ts_us":1798181313586405,"event":"rx","type":"SYNC_REQ","client_id":2,"seq":5,"from_addr":"('127.0.0.1', 52597)"}
+{"ts_us":1798181313586640,"event":"sync_reply","client_id":2,"seq":5,"server_receive_us":1798181313586374,"server_send_us":1798181313586583}
+{"ts_us":1798181313586757,"event":"command_sent","command_id":6,"client_id":1,"copy":1,"deadline_us":1798181313886710}
+{"ts_us":1798181313586801,"event":"command_sent","command_id":6,"client_id":2,"copy":1,"deadline_us":1798181313886710}
+{"ts_us":1798181313586832,"event":"command_sent","command_id":6,"client_id":3,"copy":1,"deadline_us":1798181313886710}
+{"ts_us":1798181313586860,"event":"command_sent","command_id":6,"client_id":4,"copy":1,"deadline_us":1798181313886710}
+{"ts_us":1798181313607328,"event":"command_sent","command_id":6,"client_id":1,"copy":2,"deadline_us":1798181313886710}
+{"ts_us":1798181313607410,"event":"command_sent","command_id":6,"client_id":2,"copy":2,"deadline_us":1798181313886710}
+{"ts_us":1798181313607433,"event":"command_sent","command_id":6,"client_id":3,"copy":2,"deadline_us":1798181313886710}
+{"ts_us":1798181313607450,"event":"command_sent","command_id":6,"client_id":4,"copy":2,"deadline_us":1798181313886710}
+{"ts_us":1798181313627791,"event":"command_sent","command_id":6,"client_id":1,"copy":3,"deadline_us":1798181313886710}
+{"ts_us":1798181313627878,"event":"command_sent","command_id":6,"client_id":2,"copy":3,"deadline_us":1798181313886710}
+{"ts_us":1798181313627904,"event":"command_sent","command_id":6,"client_id":3,"copy":3,"deadline_us":1798181313886710}
+{"ts_us":1798181313627923,"event":"command_sent","command_id":6,"client_id":4,"copy":3,"deadline_us":1798181313886710}
+{"ts_us":1798181314387104,"event":"command_sent","command_id":7,"client_id":1,"copy":1,"deadline_us":1798181314686991}
+{"ts_us":1798181314387219,"event":"command_sent","command_id":7,"client_id":2,"copy":1,"deadline_us":1798181314686991}
+{"ts_us":1798181314387260,"event":"command_sent","command_id":7,"client_id":3,"copy":1,"deadline_us":1798181314686991}
+{"ts_us":1798181314387291,"event":"command_sent","command_id":7,"client_id":4,"copy":1,"deadline_us":1798181314686991}
+{"ts_us":1798181314407509,"event":"command_sent","command_id":7,"client_id":1,"copy":2,"deadline_us":1798181314686991}
+{"ts_us":1798181314407580,"event":"command_sent","command_id":7,"client_id":2,"copy":2,"deadline_us":1798181314686991}
+{"ts_us":1798181314407600,"event":"command_sent","command_id":7,"client_id":3,"copy":2,"deadline_us":1798181314686991}
+{"ts_us":1798181314407616,"event":"command_sent","command_id":7,"client_id":4,"copy":2,"deadline_us":1798181314686991}
+{"ts_us":1798181314427908,"event":"command_sent","command_id":7,"client_id":1,"copy":3,"deadline_us":1798181314686991}
+{"ts_us":1798181314428004,"event":"command_sent","command_id":7,"client_id":2,"copy":3,"deadline_us":1798181314686991}
+{"ts_us":1798181314428034,"event":"command_sent","command_id":7,"client_id":3,"copy":3,"deadline_us":1798181314686991}
+{"ts_us":1798181314428058,"event":"command_sent","command_id":7,"client_id":4,"copy":3,"deadline_us":1798181314686991}
+{"ts_us":1798181314582340,"event":"rx","type":"SYNC_REQ","client_id":1,"seq":6,"from_addr":"('127.0.0.1', 60273)"}
+{"ts_us":1798181314582659,"event":"sync_reply","client_id":1,"seq":6,"server_receive_us":1798181314582294,"server_send_us":1798181314582459}
+{"ts_us":1798181314582787,"event":"rx","type":"SYNC_REQ","client_id":3,"seq":6,"from_addr":"('127.0.0.1', 49643)"}
+{"ts_us":1798181314582854,"event":"sync_reply","client_id":3,"seq":6,"server_receive_us":1798181314582767,"server_send_us":1798181314582823}
+{"ts_us":1798181314586390,"event":"rx","type":"SYNC_REQ","client_id":4,"seq":6,"from_addr":"('127.0.0.1', 57162)"}
+{"ts_us":1798181314586696,"event":"sync_reply","client_id":4,"seq":6,"server_receive_us":1798181314586344,"server_send_us":1798181314586614}
+{"ts_us":1798181314586808,"event":"rx","type":"SYNC_REQ","client_id":2,"seq":6,"from_addr":"('127.0.0.1', 52597)"}
+{"ts_us":1798181314586872,"event":"sync_reply","client_id":2,"seq":6,"server_receive_us":1798181314586790,"server_send_us":1798181314586841}
+{"ts_us":1798181315188085,"event":"command_sent","command_id":8,"client_id":1,"copy":1,"deadline_us":1798181315487961}
+{"ts_us":1798181315188247,"event":"command_sent","command_id":8,"client_id":2,"copy":1,"deadline_us":1798181315487961}
+{"ts_us":1798181315188299,"event":"command_sent","command_id":8,"client_id":3,"copy":1,"deadline_us":1798181315487961}
+{"ts_us":1798181315188335,"event":"command_sent","command_id":8,"client_id":4,"copy":1,"deadline_us":1798181315487961}
+{"ts_us":1798181315209061,"event":"command_sent","command_id":8,"client_id":1,"copy":2,"deadline_us":1798181315487961}
+{"ts_us":1798181315209203,"event":"command_sent","command_id":8,"client_id":2,"copy":2,"deadline_us":1798181315487961}
+{"ts_us":1798181315209253,"event":"command_sent","command_id":8,"client_id":3,"copy":2,"deadline_us":1798181315487961}
+{"ts_us":1798181315209288,"event":"command_sent","command_id":8,"client_id":4,"copy":2,"deadline_us":1798181315487961}
+{"ts_us":1798181315230031,"event":"command_sent","command_id":8,"client_id":1,"copy":3,"deadline_us":1798181315487961}
+{"ts_us":1798181315230172,"event":"command_sent","command_id":8,"client_id":2,"copy":3,"deadline_us":1798181315487961}
+{"ts_us":1798181315230222,"event":"command_sent","command_id":8,"client_id":3,"copy":3,"deadline_us":1798181315487961}
+{"ts_us":1798181315230257,"event":"command_sent","command_id":8,"client_id":4,"copy":3,"deadline_us":1798181315487961}
+{"ts_us":1798181315582872,"event":"rx","type":"SYNC_REQ","client_id":1,"seq":7,"from_addr":"('127.0.0.1', 60273)"}
+{"ts_us":1798181315583057,"event":"sync_reply","client_id":1,"seq":7,"server_receive_us":1798181315582827,"server_send_us":1798181315582990}
+{"ts_us":1798181315583139,"event":"rx","type":"SYNC_REQ","client_id":3,"seq":7,"from_addr":"('127.0.0.1', 49643)"}
+{"ts_us":1798181315583197,"event":"sync_reply","client_id":3,"seq":7,"server_receive_us":1798181315583125,"server_send_us":1798181315583169}
+{"ts_us":1798181315586712,"event":"rx","type":"SYNC_REQ","client_id":4,"seq":7,"from_addr":"('127.0.0.1', 57162)"}
+{"ts_us":1798181315586895,"event":"sync_reply","client_id":4,"seq":7,"server_receive_us":1798181315586667,"server_send_us":1798181315586829}
+{"ts_us":1798181315587463,"event":"rx","type":"SYNC_REQ","client_id":2,"seq":7,"from_addr":"('127.0.0.1', 52597)"}
+{"ts_us":1798181315587597,"event":"sync_reply","client_id":2,"seq":7,"server_receive_us":1798181315587428,"server_send_us":1798181315587543}
+{"ts_us":1798181315988976,"event":"command_sent","command_id":9,"client_id":1,"copy":1,"deadline_us":1798181316288870}
+{"ts_us":1798181315989097,"event":"command_sent","command_id":9,"client_id":2,"copy":1,"deadline_us":1798181316288870}
+{"ts_us":1798181315989142,"event":"command_sent","command_id":9,"client_id":3,"copy":1,"deadline_us":1798181316288870}
+{"ts_us":1798181315989175,"event":"command_sent","command_id":9,"client_id":4,"copy":1,"deadline_us":1798181316288870}
+{"ts_us":1798181316009928,"event":"command_sent","command_id":9,"client_id":1,"copy":2,"deadline_us":1798181316288870}
+{"ts_us":1798181316010059,"event":"command_sent","command_id":9,"client_id":2,"copy":2,"deadline_us":1798181316288870}
+{"ts_us":1798181316010103,"event":"command_sent","command_id":9,"client_id":3,"copy":2,"deadline_us":1798181316288870}
+{"ts_us":1798181316010136,"event":"command_sent","command_id":9,"client_id":4,"copy":2,"deadline_us":1798181316288870}
+{"ts_us":1798181316030699,"event":"command_sent","command_id":9,"client_id":1,"copy":3,"deadline_us":1798181316288870}
+{"ts_us":1798181316030828,"event":"command_sent","command_id":9,"client_id":2,"copy":3,"deadline_us":1798181316288870}
+{"ts_us":1798181316030873,"event":"command_sent","command_id":9,"client_id":3,"copy":3,"deadline_us":1798181316288870}
+{"ts_us":1798181316030906,"event":"command_sent","command_id":9,"client_id":4,"copy":3,"deadline_us":1798181316288870}
+{"ts_us":1798181316583712,"event":"rx","type":"SYNC_REQ","client_id":3,"seq":8,"from_addr":"('127.0.0.1', 49643)"}
+{"ts_us":1798181316584015,"event":"sync_reply","client_id":3,"seq":8,"server_receive_us":1798181316583617,"server_send_us":1798181316583929}
+{"ts_us":1798181316584140,"event":"rx","type":"SYNC_REQ","client_id":1,"seq":8,"from_addr":"('127.0.0.1', 60273)"}
+{"ts_us":1798181316584273,"event":"sync_reply","client_id":1,"seq":8,"server_receive_us":1798181316584117,"server_send_us":1798181316584221}
+{"ts_us":1798181316587380,"event":"rx","type":"SYNC_REQ","client_id":4,"seq":8,"from_addr":"('127.0.0.1', 57162)"}
+{"ts_us":1798181316587605,"event":"sync_reply","client_id":4,"seq":8,"server_receive_us":1798181316587327,"server_send_us":1798181316587520}
+{"ts_us":1798181316588314,"event":"rx","type":"SYNC_REQ","client_id":2,"seq":8,"from_addr":"('127.0.0.1', 52597)"}
+{"ts_us":1798181316588383,"event":"sync_reply","client_id":2,"seq":8,"server_receive_us":1798181316588297,"server_send_us":1798181316588354}
+{"ts_us":1798181316790054,"event":"command_sent","command_id":10,"client_id":1,"copy":1,"deadline_us":1798181317089945}
+{"ts_us":1798181316790173,"event":"command_sent","command_id":10,"client_id":2,"copy":1,"deadline_us":1798181317089945}
+{"ts_us":1798181316790217,"event":"command_sent","command_id":10,"client_id":3,"copy":1,"deadline_us":1798181317089945}
+{"ts_us":1798181316790251,"event":"command_sent","command_id":10,"client_id":4,"copy":1,"deadline_us":1798181317089945}
+{"ts_us":1798181316810928,"event":"command_sent","command_id":10,"client_id":1,"copy":2,"deadline_us":1798181317089945}
+{"ts_us":1798181316811050,"event":"command_sent","command_id":10,"client_id":2,"copy":2,"deadline_us":1798181317089945}
+{"ts_us":1798181316811091,"event":"command_sent","command_id":10,"client_id":3,"copy":2,"deadline_us":1798181317089945}
+{"ts_us":1798181316811122,"event":"command_sent","command_id":10,"client_id":4,"copy":2,"deadline_us":1798181317089945}
+{"ts_us":1798181316831845,"event":"command_sent","command_id":10,"client_id":1,"copy":3,"deadline_us":1798181317089945}
+{"ts_us":1798181316831987,"event":"command_sent","command_id":10,"client_id":2,"copy":3,"deadline_us":1798181317089945}
+{"ts_us":1798181316832030,"event":"command_sent","command_id":10,"client_id":3,"copy":3,"deadline_us":1798181317089945}
+{"ts_us":1798181316832062,"event":"command_sent","command_id":10,"client_id":4,"copy":3,"deadline_us":1798181317089945}
+{"ts_us":1798181317585633,"event":"rx","type":"SYNC_REQ","client_id":1,"seq":9,"from_addr":"('127.0.0.1', 60273)"}
+{"ts_us":1798181317585882,"event":"sync_reply","client_id":1,"seq":9,"server_receive_us":1798181317585561,"server_send_us":1798181317585803}
+{"ts_us":1798181317585973,"event":"rx","type":"SYNC_REQ","client_id":3,"seq":9,"from_addr":"('127.0.0.1', 49643)"}
+{"ts_us":1798181317586030,"event":"sync_reply","client_id":3,"seq":9,"server_receive_us":1798181317585958,"server_send_us":1798181317586003}
+{"ts_us":1798181317588799,"event":"rx","type":"SYNC_REQ","client_id":4,"seq":9,"from_addr":"('127.0.0.1', 57162)"}
+{"ts_us":1798181317588976,"event":"sync_reply","client_id":4,"seq":9,"server_receive_us":1798181317588756,"server_send_us":1798181317588910}
+{"ts_us":1798181317589760,"event":"rx","type":"SYNC_REQ","client_id":2,"seq":9,"from_addr":"('127.0.0.1', 52597)"}
+{"ts_us":1798181317589919,"event":"sync_reply","client_id":2,"seq":9,"server_receive_us":1798181317589716,"server_send_us":1798181317589856}
+{"ts_us":1798181317590008,"event":"command_sent","command_id":11,"client_id":1,"copy":1,"deadline_us":1798181317889962}
+{"ts_us":1798181317590051,"event":"command_sent","command_id":11,"client_id":2,"copy":1,"deadline_us":1798181317889962}
+{"ts_us":1798181317590083,"event":"command_sent","command_id":11,"client_id":3,"copy":1,"deadline_us":1798181317889962}
+{"ts_us":1798181317590113,"event":"command_sent","command_id":11,"client_id":4,"copy":1,"deadline_us":1798181317889962}
+{"ts_us":1798181317610767,"event":"command_sent","command_id":11,"client_id":1,"copy":2,"deadline_us":1798181317889962}
+{"ts_us":1798181317610921,"event":"command_sent","command_id":11,"client_id":2,"copy":2,"deadline_us":1798181317889962}
+{"ts_us":1798181317610972,"event":"command_sent","command_id":11,"client_id":3,"copy":2,"deadline_us":1798181317889962}
+{"ts_us":1798181317611007,"event":"command_sent","command_id":11,"client_id":4,"copy":2,"deadline_us":1798181317889962}
+{"ts_us":1798181317631740,"event":"command_sent","command_id":11,"client_id":1,"copy":3,"deadline_us":1798181317889962}
+{"ts_us":1798181317631872,"event":"command_sent","command_id":11,"client_id":2,"copy":3,"deadline_us":1798181317889962}
+{"ts_us":1798181317631916,"event":"command_sent","command_id":11,"client_id":3,"copy":3,"deadline_us":1798181317889962}
+{"ts_us":1798181317631949,"event":"command_sent","command_id":11,"client_id":4,"copy":3,"deadline_us":1798181317889962}
+{"ts_us":1798181318391091,"event":"command_sent","command_id":12,"client_id":1,"copy":1,"deadline_us":1798181318690981}
+{"ts_us":1798181318391213,"event":"command_sent","command_id":12,"client_id":2,"copy":1,"deadline_us":1798181318690981}
+{"ts_us":1798181318391258,"event":"command_sent","command_id":12,"client_id":3,"copy":1,"deadline_us":1798181318690981}
+{"ts_us":1798181318391292,"event":"command_sent","command_id":12,"client_id":4,"copy":1,"deadline_us":1798181318690981}
+{"ts_us":1798181318411692,"event":"command_sent","command_id":12,"client_id":1,"copy":2,"deadline_us":1798181318690981}
+{"ts_us":1798181318411822,"event":"command_sent","command_id":12,"client_id":2,"copy":2,"deadline_us":1798181318690981}
+{"ts_us":1798181318411868,"event":"command_sent","command_id":12,"client_id":3,"copy":2,"deadline_us":1798181318690981}
+{"ts_us":1798181318411901,"event":"command_sent","command_id":12,"client_id":4,"copy":2,"deadline_us":1798181318690981}
+{"ts_us":1798181318432572,"event":"command_sent","command_id":12,"client_id":1,"copy":3,"deadline_us":1798181318690981}
+{"ts_us":1798181318432702,"event":"command_sent","command_id":12,"client_id":2,"copy":3,"deadline_us":1798181318690981}
+{"ts_us":1798181318432749,"event":"command_sent","command_id":12,"client_id":3,"copy":3,"deadline_us":1798181318690981}
+{"ts_us":1798181318432784,"event":"command_sent","command_id":12,"client_id":4,"copy":3,"deadline_us":1798181318690981}
+{"ts_us":1798181318585784,"event":"rx","type":"SYNC_REQ","client_id":3,"seq":10,"from_addr":"('127.0.0.1', 49643)"}
+{"ts_us":1798181318586012,"event":"sync_reply","client_id":3,"seq":10,"server_receive_us":1798181318585732,"server_send_us":1798181318585927}
+{"ts_us":1798181318586110,"event":"rx","type":"SYNC_REQ","client_id":1,"seq":10,"from_addr":"('127.0.0.1', 60273)"}
+{"ts_us":1798181318586182,"event":"sync_reply","client_id":1,"seq":10,"server_receive_us":1798181318586093,"server_send_us":1798181318586147}
+{"ts_us":1798181318589614,"event":"rx","type":"SYNC_REQ","client_id":4,"seq":10,"from_addr":"('127.0.0.1', 57162)"}
+{"ts_us":1798181318589845,"event":"sync_reply","client_id":4,"seq":10,"server_receive_us":1798181318589571,"server_send_us":1798181318589723}
+{"ts_us":1798181318590563,"event":"rx","type":"SYNC_REQ","client_id":2,"seq":10,"from_addr":"('127.0.0.1', 52597)"}
+{"ts_us":1798181318590693,"event":"sync_reply","client_id":2,"seq":10,"server_receive_us":1798181318590444,"server_send_us":1798181318590644}
+{"ts_us":1798181319191658,"event":"command_sent","command_id":13,"client_id":1,"copy":1,"deadline_us":1798181319491538}
+{"ts_us":1798181319191802,"event":"command_sent","command_id":13,"client_id":2,"copy":1,"deadline_us":1798181319491538}
+{"ts_us":1798181319191849,"event":"command_sent","command_id":13,"client_id":3,"copy":1,"deadline_us":1798181319491538}
+{"ts_us":1798181319191884,"event":"command_sent","command_id":13,"client_id":4,"copy":1,"deadline_us":1798181319491538}
+{"ts_us":1798181319212230,"event":"command_sent","command_id":13,"client_id":1,"copy":2,"deadline_us":1798181319491538}
+{"ts_us":1798181319212369,"event":"command_sent","command_id":13,"client_id":2,"copy":2,"deadline_us":1798181319491538}
+{"ts_us":1798181319212432,"event":"command_sent","command_id":13,"client_id":3,"copy":2,"deadline_us":1798181319491538}
+{"ts_us":1798181319212469,"event":"command_sent","command_id":13,"client_id":4,"copy":2,"deadline_us":1798181319491538}
+{"ts_us":1798181319233064,"event":"command_sent","command_id":13,"client_id":1,"copy":3,"deadline_us":1798181319491538}
+{"ts_us":1798181319233203,"event":"command_sent","command_id":13,"client_id":2,"copy":3,"deadline_us":1798181319491538}
+{"ts_us":1798181319233294,"event":"command_sent","command_id":13,"client_id":3,"copy":3,"deadline_us":1798181319491538}
+{"ts_us":1798181319233333,"event":"command_sent","command_id":13,"client_id":4,"copy":3,"deadline_us":1798181319491538}
+{"ts_us":1798181319586734,"event":"rx","type":"SYNC_REQ","client_id":3,"seq":11,"from_addr":"('127.0.0.1', 49643)"}
+{"ts_us":1798181319586906,"event":"sync_reply","client_id":3,"seq":11,"server_receive_us":1798181319586691,"server_send_us":1798181319586843}
+{"ts_us":1798181319586980,"event":"rx","type":"SYNC_REQ","client_id":1,"seq":11,"from_addr":"('127.0.0.1', 60273)"}
+{"ts_us":1798181319587032,"event":"sync_reply","client_id":1,"seq":11,"server_receive_us":1798181319586967,"server_send_us":1798181319587006}
+{"ts_us":1798181319590791,"event":"rx","type":"SYNC_REQ","client_id":4,"seq":11,"from_addr":"('127.0.0.1', 57162)"}
+{"ts_us":1798181319590960,"event":"sync_reply","client_id":4,"seq":11,"server_receive_us":1798181319590749,"server_send_us":1798181319590899}
+{"ts_us":1798181319591036,"event":"rx","type":"SYNC_REQ","client_id":2,"seq":11,"from_addr":"('127.0.0.1', 52597)"}
+{"ts_us":1798181319591089,"event":"sync_reply","client_id":2,"seq":11,"server_receive_us":1798181319591023,"server_send_us":1798181319591063}
+{"ts_us":1798181319992667,"event":"command_sent","command_id":14,"client_id":1,"copy":1,"deadline_us":1798181320292552}
+{"ts_us":1798181319992775,"event":"command_sent","command_id":14,"client_id":2,"copy":1,"deadline_us":1798181320292552}
+{"ts_us":1798181319992814,"event":"command_sent","command_id":14,"client_id":3,"copy":1,"deadline_us":1798181320292552}
+{"ts_us":1798181319992842,"event":"command_sent","command_id":14,"client_id":4,"copy":1,"deadline_us":1798181320292552}
+{"ts_us":1798181320013362,"event":"command_sent","command_id":14,"client_id":1,"copy":2,"deadline_us":1798181320292552}
+{"ts_us":1798181320013491,"event":"command_sent","command_id":14,"client_id":2,"copy":2,"deadline_us":1798181320292552}
+{"ts_us":1798181320013534,"event":"command_sent","command_id":14,"client_id":3,"copy":2,"deadline_us":1798181320292552}
+{"ts_us":1798181320013567,"event":"command_sent","command_id":14,"client_id":4,"copy":2,"deadline_us":1798181320292552}
+{"ts_us":1798181320034231,"event":"command_sent","command_id":14,"client_id":1,"copy":3,"deadline_us":1798181320292552}
+{"ts_us":1798181320034370,"event":"command_sent","command_id":14,"client_id":2,"copy":3,"deadline_us":1798181320292552}
+{"ts_us":1798181320034414,"event":"command_sent","command_id":14,"client_id":3,"copy":3,"deadline_us":1798181320292552}
+{"ts_us":1798181320034447,"event":"command_sent","command_id":14,"client_id":4,"copy":3,"deadline_us":1798181320292552}
+{"ts_us":1798181320587783,"event":"rx","type":"SYNC_REQ","client_id":3,"seq":12,"from_addr":"('127.0.0.1', 49643)"}
+{"ts_us":1798181320587957,"event":"sync_reply","client_id":3,"seq":12,"server_receive_us":1798181320587691,"server_send_us":1798181320587893}
+{"ts_us":1798181320588032,"event":"rx","type":"SYNC_REQ","client_id":1,"seq":12,"from_addr":"('127.0.0.1', 60273)"}
+{"ts_us":1798181320588084,"event":"sync_reply","client_id":1,"seq":12,"server_receive_us":1798181320588019,"server_send_us":1798181320588060}
+{"ts_us":1798181320591887,"event":"rx","type":"SYNC_REQ","client_id":2,"seq":12,"from_addr":"('127.0.0.1', 52597)"}
+{"ts_us":1798181320592056,"event":"sync_reply","client_id":2,"seq":12,"server_receive_us":1798181320591845,"server_send_us":1798181320591996}
+{"ts_us":1798181320592132,"event":"rx","type":"SYNC_REQ","client_id":4,"seq":12,"from_addr":"('127.0.0.1', 57162)"}
+{"ts_us":1798181320592185,"event":"sync_reply","client_id":4,"seq":12,"server_receive_us":1798181320592119,"server_send_us":1798181320592158}
+{"ts_us":1798181320794065,"event":"command_sent","command_id":15,"client_id":1,"copy":1,"deadline_us":1798181321093940}
+{"ts_us":1798181320794197,"event":"command_sent","command_id":15,"client_id":2,"copy":1,"deadline_us":1798181321093940}
+{"ts_us":1798181320794274,"event":"command_sent","command_id":15,"client_id":3,"copy":1,"deadline_us":1798181321093940}
+{"ts_us":1798181320794313,"event":"command_sent","command_id":15,"client_id":4,"copy":1,"deadline_us":1798181321093940}
+{"ts_us":1798181320815045,"event":"command_sent","command_id":15,"client_id":1,"copy":2,"deadline_us":1798181321093940}
+{"ts_us":1798181320815185,"event":"command_sent","command_id":15,"client_id":2,"copy":2,"deadline_us":1798181321093940}
+{"ts_us":1798181320815232,"event":"command_sent","command_id":15,"client_id":3,"copy":2,"deadline_us":1798181321093940}
+{"ts_us":1798181320815267,"event":"command_sent","command_id":15,"client_id":4,"copy":2,"deadline_us":1798181321093940}
+{"ts_us":1798181320835844,"event":"command_sent","command_id":15,"client_id":1,"copy":3,"deadline_us":1798181321093940}
+{"ts_us":1798181320835983,"event":"command_sent","command_id":15,"client_id":2,"copy":3,"deadline_us":1798181321093940}
+{"ts_us":1798181320836032,"event":"command_sent","command_id":15,"client_id":3,"copy":3,"deadline_us":1798181321093940}
+{"ts_us":1798181320836067,"event":"command_sent","command_id":15,"client_id":4,"copy":3,"deadline_us":1798181321093940}
+{"ts_us":1798181321589383,"event":"rx","type":"SYNC_REQ","client_id":3,"seq":13,"from_addr":"('127.0.0.1', 49643)"}
+{"ts_us":1798181321589637,"event":"sync_reply","client_id":3,"seq":13,"server_receive_us":1798181321589340,"server_send_us":1798181321589563}
+{"ts_us":1798181321589738,"event":"rx","type":"SYNC_REQ","client_id":1,"seq":13,"from_addr":"('127.0.0.1', 60273)"}
+{"ts_us":1798181321589811,"event":"sync_reply","client_id":1,"seq":13,"server_receive_us":1798181321589721,"server_send_us":1798181321589775}
+{"ts_us":1798181321592716,"event":"rx","type":"SYNC_REQ","client_id":2,"seq":13,"from_addr":"('127.0.0.1', 52597)"}
+{"ts_us":1798181321592895,"event":"sync_reply","client_id":2,"seq":13,"server_receive_us":1798181321592673,"server_send_us":1798181321592829}
+{"ts_us":1798181321592973,"event":"rx","type":"SYNC_REQ","client_id":4,"seq":13,"from_addr":"('127.0.0.1', 57162)"}
+{"ts_us":1798181321593026,"event":"sync_reply","client_id":4,"seq":13,"server_receive_us":1798181321592960,"server_send_us":1798181321593001}
+{"ts_us":1798181321594687,"event":"command_sent","command_id":16,"client_id":1,"copy":1,"deadline_us":1798181321894571}
+{"ts_us":1798181321594814,"event":"command_sent","command_id":16,"client_id":2,"copy":1,"deadline_us":1798181321894571}
+{"ts_us":1798181321594859,"event":"command_sent","command_id":16,"client_id":3,"copy":1,"deadline_us":1798181321894571}
+{"ts_us":1798181321594892,"event":"command_sent","command_id":16,"client_id":4,"copy":1,"deadline_us":1798181321894571}
+{"ts_us":1798181321615453,"event":"command_sent","command_id":16,"client_id":1,"copy":2,"deadline_us":1798181321894571}
+{"ts_us":1798181321615585,"event":"command_sent","command_id":16,"client_id":2,"copy":2,"deadline_us":1798181321894571}
+{"ts_us":1798181321615631,"event":"command_sent","command_id":16,"client_id":3,"copy":2,"deadline_us":1798181321894571}
+{"ts_us":1798181321615663,"event":"command_sent","command_id":16,"client_id":4,"copy":2,"deadline_us":1798181321894571}
+{"ts_us":1798181321636150,"event":"command_sent","command_id":16,"client_id":1,"copy":3,"deadline_us":1798181321894571}
+{"ts_us":1798181321636280,"event":"command_sent","command_id":16,"client_id":2,"copy":3,"deadline_us":1798181321894571}
+{"ts_us":1798181321636325,"event":"command_sent","command_id":16,"client_id":3,"copy":3,"deadline_us":1798181321894571}
+{"ts_us":1798181321636358,"event":"command_sent","command_id":16,"client_id":4,"copy":3,"deadline_us":1798181321894571}
+{"ts_us":1798181322395709,"event":"command_sent","command_id":17,"client_id":1,"copy":1,"deadline_us":1798181322695603}
+{"ts_us":1798181322395830,"event":"command_sent","command_id":17,"client_id":2,"copy":1,"deadline_us":1798181322695603}
+{"ts_us":1798181322395876,"event":"command_sent","command_id":17,"client_id":3,"copy":1,"deadline_us":1798181322695603}
+{"ts_us":1798181322395908,"event":"command_sent","command_id":17,"client_id":4,"copy":1,"deadline_us":1798181322695603}
+{"ts_us":1798181322416574,"event":"command_sent","command_id":17,"client_id":1,"copy":2,"deadline_us":1798181322695603}
+{"ts_us":1798181322416703,"event":"command_sent","command_id":17,"client_id":2,"copy":2,"deadline_us":1798181322695603}
+{"ts_us":1798181322416748,"event":"command_sent","command_id":17,"client_id":3,"copy":2,"deadline_us":1798181322695603}
+{"ts_us":1798181322416779,"event":"command_sent","command_id":17,"client_id":4,"copy":2,"deadline_us":1798181322695603}
+{"ts_us":1798181322437413,"event":"command_sent","command_id":17,"client_id":1,"copy":3,"deadline_us":1798181322695603}
+{"ts_us":1798181322437543,"event":"command_sent","command_id":17,"client_id":2,"copy":3,"deadline_us":1798181322695603}
+{"ts_us":1798181322437588,"event":"command_sent","command_id":17,"client_id":3,"copy":3,"deadline_us":1798181322695603}
+{"ts_us":1798181322437621,"event":"command_sent","command_id":17,"client_id":4,"copy":3,"deadline_us":1798181322695603}
+{"ts_us":1798181322589283,"event":"rx","type":"SYNC_REQ","client_id":3,"seq":14,"from_addr":"('127.0.0.1', 49643)"}
+{"ts_us":1798181322589437,"event":"sync_reply","client_id":3,"seq":14,"server_receive_us":1798181322589243,"server_send_us":1798181322589379}
+{"ts_us":1798181322590662,"event":"rx","type":"SYNC_REQ","client_id":1,"seq":14,"from_addr":"('127.0.0.1', 60273)"}
+{"ts_us":1798181322590824,"event":"sync_reply","client_id":1,"seq":14,"server_receive_us":1798181322590621,"server_send_us":1798181322590763}
+{"ts_us":1798181322593484,"event":"rx","type":"SYNC_REQ","client_id":2,"seq":14,"from_addr":"('127.0.0.1', 52597)"}
+{"ts_us":1798181322593632,"event":"sync_reply","client_id":2,"seq":14,"server_receive_us":1798181322593444,"server_send_us":1798181322593574}
+{"ts_us":1798181322593701,"event":"rx","type":"SYNC_REQ","client_id":4,"seq":14,"from_addr":"('127.0.0.1', 57162)"}
+{"ts_us":1798181322593748,"event":"sync_reply","client_id":4,"seq":14,"server_receive_us":1798181322593690,"server_send_us":1798181322593726}
+{"ts_us":1798181323196385,"event":"command_sent","command_id":18,"client_id":1,"copy":1,"deadline_us":1798181323496260}
+{"ts_us":1798181323196510,"event":"command_sent","command_id":18,"client_id":2,"copy":1,"deadline_us":1798181323496260}
+{"ts_us":1798181323196554,"event":"command_sent","command_id":18,"client_id":3,"copy":1,"deadline_us":1798181323496260}
+{"ts_us":1798181323196586,"event":"command_sent","command_id":18,"client_id":4,"copy":1,"deadline_us":1798181323496260}
+{"ts_us":1798181323217090,"event":"command_sent","command_id":18,"client_id":1,"copy":2,"deadline_us":1798181323496260}
+{"ts_us":1798181323217220,"event":"command_sent","command_id":18,"client_id":2,"copy":2,"deadline_us":1798181323496260}
+{"ts_us":1798181323217265,"event":"command_sent","command_id":18,"client_id":3,"copy":2,"deadline_us":1798181323496260}
+{"ts_us":1798181323217298,"event":"command_sent","command_id":18,"client_id":4,"copy":2,"deadline_us":1798181323496260}
+{"ts_us":1798181323238166,"event":"command_sent","command_id":18,"client_id":1,"copy":3,"deadline_us":1798181323496260}
+{"ts_us":1798181323238311,"event":"command_sent","command_id":18,"client_id":2,"copy":3,"deadline_us":1798181323496260}
+{"ts_us":1798181323238358,"event":"command_sent","command_id":18,"client_id":3,"copy":3,"deadline_us":1798181323496260}
+{"ts_us":1798181323238391,"event":"command_sent","command_id":18,"client_id":4,"copy":3,"deadline_us":1798181323496260}
+{"ts_us":1798181323590599,"event":"rx","type":"SYNC_REQ","client_id":3,"seq":15,"from_addr":"('127.0.0.1', 49643)"}
+{"ts_us":1798181323590841,"event":"sync_reply","client_id":3,"seq":15,"server_receive_us":1798181323590547,"server_send_us":1798181323590770}
+{"ts_us":1798181323590929,"event":"rx","type":"SYNC_REQ","client_id":1,"seq":15,"from_addr":"('127.0.0.1', 60273)"}
+{"ts_us":1798181323590986,"event":"sync_reply","client_id":1,"seq":15,"server_receive_us":1798181323590913,"server_send_us":1798181323590959}
+{"ts_us":1798181323594192,"event":"rx","type":"SYNC_REQ","client_id":2,"seq":15,"from_addr":"('127.0.0.1', 52597)"}
+{"ts_us":1798181323594406,"event":"sync_reply","client_id":2,"seq":15,"server_receive_us":1798181323594071,"server_send_us":1798181323594333}
+{"ts_us":1798181323594617,"event":"rx","type":"SYNC_REQ","client_id":4,"seq":15,"from_addr":"('127.0.0.1', 57162)"}
+{"ts_us":1798181323594743,"event":"sync_reply","client_id":4,"seq":15,"server_receive_us":1798181323594589,"server_send_us":1798181323594694}
+{"ts_us":1798181323997784,"event":"command_sent","command_id":19,"client_id":1,"copy":1,"deadline_us":1798181324297678}
+{"ts_us":1798181323997904,"event":"command_sent","command_id":19,"client_id":2,"copy":1,"deadline_us":1798181324297678}
+{"ts_us":1798181323997949,"event":"command_sent","command_id":19,"client_id":3,"copy":1,"deadline_us":1798181324297678}
+{"ts_us":1798181323997981,"event":"command_sent","command_id":19,"client_id":4,"copy":1,"deadline_us":1798181324297678}
+{"ts_us":1798181324018599,"event":"command_sent","command_id":19,"client_id":1,"copy":2,"deadline_us":1798181324297678}
+{"ts_us":1798181324018750,"event":"command_sent","command_id":19,"client_id":2,"copy":2,"deadline_us":1798181324297678}
+{"ts_us":1798181324018799,"event":"command_sent","command_id":19,"client_id":3,"copy":2,"deadline_us":1798181324297678}
+{"ts_us":1798181324018835,"event":"command_sent","command_id":19,"client_id":4,"copy":2,"deadline_us":1798181324297678}
+{"ts_us":1798181324039554,"event":"command_sent","command_id":19,"client_id":1,"copy":3,"deadline_us":1798181324297678}
+{"ts_us":1798181324039684,"event":"command_sent","command_id":19,"client_id":2,"copy":3,"deadline_us":1798181324297678}
+{"ts_us":1798181324039746,"event":"command_sent","command_id":19,"client_id":3,"copy":3,"deadline_us":1798181324297678}
+{"ts_us":1798181324039780,"event":"command_sent","command_id":19,"client_id":4,"copy":3,"deadline_us":1798181324297678}
+{"ts_us":1798181324591338,"event":"rx","type":"SYNC_REQ","client_id":3,"seq":16,"from_addr":"('127.0.0.1', 49643)"}
+{"ts_us":1798181324591627,"event":"sync_reply","client_id":3,"seq":16,"server_receive_us":1798181324591288,"server_send_us":1798181324591463}
+{"ts_us":1798181324591831,"event":"rx","type":"SYNC_REQ","client_id":1,"seq":16,"from_addr":"('127.0.0.1', 60273)"}
+{"ts_us":1798181324591930,"event":"sync_reply","client_id":1,"seq":16,"server_receive_us":1798181324591808,"server_send_us":1798181324591873}
+{"ts_us":1798181324594842,"event":"rx","type":"SYNC_REQ","client_id":4,"seq":16,"from_addr":"('127.0.0.1', 57162)"}
+{"ts_us":1798181324595107,"event":"sync_reply","client_id":4,"seq":16,"server_receive_us":1798181324594791,"server_send_us":1798181324594970}
+{"ts_us":1798181324595226,"event":"rx","type":"SYNC_REQ","client_id":2,"seq":16,"from_addr":"('127.0.0.1', 52597)"}
+{"ts_us":1798181324595301,"event":"sync_reply","client_id":2,"seq":16,"server_receive_us":1798181324595207,"server_send_us":1798181324595263}
+{"ts_us":1798181324798916,"event":"command_sent","command_id":20,"client_id":1,"copy":1,"deadline_us":1798181325098781}
+{"ts_us":1798181324799060,"event":"command_sent","command_id":20,"client_id":2,"copy":1,"deadline_us":1798181325098781}
+{"ts_us":1798181324799212,"event":"command_sent","command_id":20,"client_id":3,"copy":1,"deadline_us":1798181325098781}
+{"ts_us":1798181324799268,"event":"command_sent","command_id":20,"client_id":4,"copy":1,"deadline_us":1798181325098781}
+{"ts_us":1798181324820025,"event":"command_sent","command_id":20,"client_id":1,"copy":2,"deadline_us":1798181325098781}
+{"ts_us":1798181324820177,"event":"command_sent","command_id":20,"client_id":2,"copy":2,"deadline_us":1798181325098781}
+{"ts_us":1798181324820305,"event":"command_sent","command_id":20,"client_id":3,"copy":2,"deadline_us":1798181325098781}
+{"ts_us":1798181324820351,"event":"command_sent","command_id":20,"client_id":4,"copy":2,"deadline_us":1798181325098781}
+{"ts_us":1798181324841138,"event":"command_sent","command_id":20,"client_id":1,"copy":3,"deadline_us":1798181325098781}
+{"ts_us":1798181324841278,"event":"command_sent","command_id":20,"client_id":2,"copy":3,"deadline_us":1798181325098781}
+{"ts_us":1798181324841354,"event":"command_sent","command_id":20,"client_id":3,"copy":3,"deadline_us":1798181325098781}
+{"ts_us":1798181324841393,"event":"command_sent","command_id":20,"client_id":4,"copy":3,"deadline_us":1798181325098781}
+{"ts_us":1798181325592433,"event":"rx","type":"SYNC_REQ","client_id":3,"seq":17,"from_addr":"('127.0.0.1', 49643)"}
+{"ts_us":1798181325592615,"event":"sync_reply","client_id":3,"seq":17,"server_receive_us":1798181325592339,"server_send_us":1798181325592548}
+{"ts_us":1798181325592696,"event":"rx","type":"SYNC_REQ","client_id":1,"seq":17,"from_addr":"('127.0.0.1', 60273)"}
+{"ts_us":1798181325592750,"event":"sync_reply","client_id":1,"seq":17,"server_receive_us":1798181325592683,"server_send_us":1798181325592724}
+{"ts_us":1798181325595986,"event":"rx","type":"SYNC_REQ","client_id":4,"seq":17,"from_addr":"('127.0.0.1', 57162)"}
+{"ts_us":1798181325596158,"event":"sync_reply","client_id":4,"seq":17,"server_receive_us":1798181325595943,"server_send_us":1798181325596094}
+{"ts_us":1798181325596233,"event":"rx","type":"SYNC_REQ","client_id":2,"seq":17,"from_addr":"('127.0.0.1', 52597)"}
+{"ts_us":1798181325596286,"event":"sync_reply","client_id":2,"seq":17,"server_receive_us":1798181325596221,"server_send_us":1798181325596261}
+{"ts_us":1798181326593612,"event":"rx","type":"SYNC_REQ","client_id":1,"seq":18,"from_addr":"('127.0.0.1', 60273)"}
+{"ts_us":1798181326593819,"event":"sync_reply","client_id":1,"seq":18,"server_receive_us":1798181326593576,"server_send_us":1798181326593759}
+{"ts_us":1798181326593900,"event":"rx","type":"SYNC_REQ","client_id":3,"seq":18,"from_addr":"('127.0.0.1', 49643)"}
+{"ts_us":1798181326593957,"event":"sync_reply","client_id":3,"seq":18,"server_receive_us":1798181326593886,"server_send_us":1798181326593926}
+{"ts_us":1798181326596691,"event":"rx","type":"SYNC_REQ","client_id":4,"seq":18,"from_addr":"('127.0.0.1', 57162)"}
+{"ts_us":1798181326596861,"event":"sync_reply","client_id":4,"seq":18,"server_receive_us":1798181326596648,"server_send_us":1798181326596801}
+{"ts_us":1798181326596929,"event":"rx","type":"SYNC_REQ","client_id":2,"seq":18,"from_addr":"('127.0.0.1', 52597)"}
+{"ts_us":1798181326596971,"event":"sync_reply","client_id":2,"seq":18,"server_receive_us":1798181326596917,"server_send_us":1798181326596951}
+{"ts_us":1798181327594881,"event":"rx","type":"SYNC_REQ","client_id":1,"seq":19,"from_addr":"('127.0.0.1', 60273)"}
+{"ts_us":1798181327595057,"event":"sync_reply","client_id":1,"seq":19,"server_receive_us":1798181327594838,"server_send_us":1798181327594992}
+{"ts_us":1798181327595134,"event":"rx","type":"SYNC_REQ","client_id":3,"seq":19,"from_addr":"('127.0.0.1', 49643)"}
+{"ts_us":1798181327595188,"event":"sync_reply","client_id":3,"seq":19,"server_receive_us":1798181327595121,"server_send_us":1798181327595163}
+{"ts_us":1798181327597530,"event":"rx","type":"SYNC_REQ","client_id":2,"seq":19,"from_addr":"('127.0.0.1', 52597)"}
+{"ts_us":1798181327597691,"event":"sync_reply","client_id":2,"seq":19,"server_receive_us":1798181327597488,"server_send_us":1798181327597627}
+{"ts_us":1798181327597766,"event":"rx","type":"SYNC_REQ","client_id":4,"seq":19,"from_addr":"('127.0.0.1', 57162)"}
+{"ts_us":1798181327597820,"event":"sync_reply","client_id":4,"seq":19,"server_receive_us":1798181327597753,"server_send_us":1798181327597795}
+{"ts_us":1798181327600969,"event":"command_summary","command_id":1,"confirmations":0,"divergence_ms":null,"max_abs_target_error_ms":null,"time_basis":"client_reported_offset_estimate"}
+{"ts_us":1798181327601080,"event":"command_summary","command_id":2,"confirmations":0,"divergence_ms":null,"max_abs_target_error_ms":null,"time_basis":"client_reported_offset_estimate"}
+{"ts_us":1798181327601129,"event":"command_summary","command_id":3,"confirmations":0,"divergence_ms":null,"max_abs_target_error_ms":null,"time_basis":"client_reported_offset_estimate"}
+{"ts_us":1798181327601166,"event":"command_summary","command_id":4,"confirmations":0,"divergence_ms":null,"max_abs_target_error_ms":null,"time_basis":"client_reported_offset_estimate"}
+{"ts_us":1798181327601198,"event":"command_summary","command_id":5,"confirmations":0,"divergence_ms":null,"max_abs_target_error_ms":null,"time_basis":"client_reported_offset_estimate"}
+{"ts_us":1798181327601245,"event":"command_summary","command_id":6,"confirmations":0,"divergence_ms":null,"max_abs_target_error_ms":null,"time_basis":"client_reported_offset_estimate"}
+{"ts_us":1798181327601277,"event":"command_summary","command_id":7,"confirmations":0,"divergence_ms":null,"max_abs_target_error_ms":null,"time_basis":"client_reported_offset_estimate"}
+{"ts_us":1798181327601306,"event":"command_summary","command_id":8,"confirmations":0,"divergence_ms":null,"max_abs_target_error_ms":null,"time_basis":"client_reported_offset_estimate"}
+{"ts_us":1798181327601335,"event":"command_summary","command_id":9,"confirmations":0,"divergence_ms":null,"max_abs_target_error_ms":null,"time_basis":"client_reported_offset_estimate"}
+{"ts_us":1798181327601364,"event":"command_summary","command_id":10,"confirmations":0,"divergence_ms":null,"max_abs_target_error_ms":null,"time_basis":"client_reported_offset_estimate"}
+{"ts_us":1798181327601393,"event":"command_summary","command_id":11,"confirmations":0,"divergence_ms":null,"max_abs_target_error_ms":null,"time_basis":"client_reported_offset_estimate"}
+{"ts_us":1798181327601421,"event":"command_summary","command_id":12,"confirmations":0,"divergence_ms":null,"max_abs_target_error_ms":null,"time_basis":"client_reported_offset_estimate"}
+{"ts_us":1798181327601450,"event":"command_summary","command_id":13,"confirmations":0,"divergence_ms":null,"max_abs_target_error_ms":null,"time_basis":"client_reported_offset_estimate"}
+{"ts_us":1798181327601478,"event":"command_summary","command_id":14,"confirmations":0,"divergence_ms":null,"max_abs_target_error_ms":null,"time_basis":"client_reported_offset_estimate"}
+{"ts_us":1798181327601506,"event":"command_summary","command_id":15,"confirmations":0,"divergence_ms":null,"max_abs_target_error_ms":null,"time_basis":"client_reported_offset_estimate"}
+{"ts_us":1798181327601535,"event":"command_summary","command_id":16,"confirmations":0,"divergence_ms":null,"max_abs_target_error_ms":null,"time_basis":"client_reported_offset_estimate"}
+{"ts_us":1798181327601563,"event":"command_summary","command_id":17,"confirmations":0,"divergence_ms":null,"max_abs_target_error_ms":null,"time_basis":"client_reported_offset_estimate"}
+{"ts_us":1798181327601591,"event":"command_summary","command_id":18,"confirmations":0,"divergence_ms":null,"max_abs_target_error_ms":null,"time_basis":"client_reported_offset_estimate"}
+{"ts_us":1798181327601619,"event":"command_summary","command_id":19,"confirmations":0,"divergence_ms":null,"max_abs_target_error_ms":null,"time_basis":"client_reported_offset_estimate"}
+{"ts_us":1798181327601647,"event":"command_summary","command_id":20,"confirmations":0,"divergence_ms":null,"max_abs_target_error_ms":null,"time_basis":"client_reported_offset_estimate"}
+{"ts_us":1798181327601729,"event":"server_finished","command_count":20}

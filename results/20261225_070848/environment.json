@@ -1,0 +1,31 @@
+{
+  "python_version": "3.14.4 (main, Jun 18 2026, 14:25:02) [GCC 15.2.0]",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "system": "Linux",
+  "machine": "x86_64",
+  "interface": "lo",
+  "emulator": "netem",
+  "tc_version": "tc utility, iproute2-6.19.0, libbpf 1.6.3",
+  "tcpdump_version": "tcpdump version 4.99.6",
+  "scenarios": [
+    "baseline",
+    "symmetric_delay",
+    "high_jitter",
+    "bursty_loss"
+  ],
+  "runs_per_scenario": 5,
+  "commands_per_run": 50,
+  "clients": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ]
+}
