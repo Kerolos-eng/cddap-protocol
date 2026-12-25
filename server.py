@@ -22,7 +22,8 @@ from pathlib import Path
 
 from protocol import (
     ACTION_CONFIRM, EXECUTE_AT, MAX_PACKET_SIZE, SYNC_REQ, SYNC_REPLY,
-    TYPE_NAMES, now_us, pack, pack_execute_at, unpack,
+    TYPE_NAMES, now_us, pack, pack_execute_at, unpack, unpack_offset_us,
+    validate_payload_lengths,
 )
 
 LOGGER = logging.getLogger("synctech.server")
@@ -33,6 +34,7 @@ class CommandRecord:
     deadline_us: int
     action: int
     confirmations: dict[int, int] = field(default_factory=dict)
+    confirm_offsets: dict[int, int] = field(default_factory=dict)
 
 
 class SyncTechServer:
@@ -90,6 +92,11 @@ class SyncTechServer:
         except ValueError as exc:
             self.log("invalid_packet", from_addr=str(addr), error=str(exc))
             return
+        try:
+            validate_payload_lengths(msg)
+        except ValueError as exc:
+            self.log("invalid_payload", from_addr=str(addr), error=str(exc))
+            return
         msg_type, client_id = msg["type"], msg["client_id"]
         self.log("rx", type=TYPE_NAMES[msg_type], client_id=client_id,
                  seq=msg["seq"], from_addr=str(addr))
@@ -119,9 +126,20 @@ class SyncTechServer:
             if client_id in record.confirmations:
                 self.log("duplicate_confirmation", client_id=client_id, command_id=msg["seq"])
                 return
-            record.confirmations[client_id] = msg["timestamp"]
+            # v2: the confirmation payload carries the client's signed
+            # offset_us estimate, so the server-domain execution time is
+            # local timestamp + offset. Stored calibrated directly.
+            try:
+                offset_us = unpack_offset_us(msg)
+            except ValueError as exc:
+                self.log("invalid_confirmation", client_id=client_id,
+                         command_id=msg["seq"], error=str(exc))
+                return
+            record.confirmations[client_id] = msg["timestamp"] + offset_us
+            record.confirm_offsets[client_id] = offset_us
             self.log("confirmation", client_id=client_id, command_id=msg["seq"],
-                     client_execution_us=msg["timestamp"])
+                     client_execution_us=msg["timestamp"], offset_us=offset_us,
+                     server_domain_execution_us=msg["timestamp"] + offset_us)
         else:
             self.log("unexpected_message", type=TYPE_NAMES[msg_type])
 
@@ -161,10 +179,18 @@ class SyncTechServer:
             writer.writeheader()
             for command_id, record in sorted(self.records.items()):
                 stamps = record.confirmations
-                # offset = server_clock - client_clock, so server-domain time is
-                # local timestamp + offset.  The offsets are externally calibrated.
-                calibrated = all(i in self.offsets_us for i in stamps)
-                normal = {i: ts + self.offsets_us[i] for i, ts in stamps.items()} if calibrated else stamps
+                # v2 confirmations already carry a client-reported offset, so
+                # stored stamps are server-domain estimates. A legacy
+                # --offsets-csv, if supplied, still overrides for v1 clients.
+                legacy = bool(self.offsets_us) and not record.confirm_offsets
+                if legacy:
+                    calibrated = all(i in self.offsets_us for i in stamps)
+                    normal = ({i: ts + self.offsets_us[i] for i, ts in stamps.items()}
+                              if calibrated else stamps)
+                else:
+                    calibrated = bool(stamps) and all(
+                        i in record.confirm_offsets for i in stamps)
+                    normal = stamps
                 divergence = ((max(normal.values()) - min(normal.values())) / 1_000
                               if len(normal) >= 2 else None)
                 target_error = (max(abs(ts - record.deadline_us) for ts in normal.values()) / 1_000

@@ -1,16 +1,24 @@
-"""Phase-2 client tests; run with ``python -m unittest -v``."""
+"""CDDAP v2 client tests; run with ``python -m unittest -v``."""
 import csv
 import json
 import socket
 import tempfile
 import threading
-import time
 import unittest
 from pathlib import Path
 
 from client import CDDAPClient, OffsetEstimator
 from protocol import now_us
+from run_experiments import count_late_drops, count_late_executed
 from server import SyncTechServer
+
+
+def free_port() -> int:
+    probe = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    probe.bind(("127.0.0.1", 0))
+    port = probe.getsockname()[1]
+    probe.close()
+    return port
 
 
 class OffsetEstimatorTests(unittest.TestCase):
@@ -28,6 +36,20 @@ class OffsetEstimatorTests(unittest.TestCase):
     def test_negative_rtt_rejected(self):
         with self.assertRaises(ValueError):
             OffsetEstimator().add_exchange(10, 20, 30, 15)
+
+    def test_rolling_estimator_prefers_fastest_half(self):
+        # 8 samples: 4 fast (RTT 2 ms, offset 9 ms) + 4 slow queued samples
+        # (RTT 50 ms, offset 30 ms). The rolling estimate must follow the
+        # fast half, ignoring queueing-inflated offsets.
+        estimator = OffsetEstimator(max_samples=8)
+        for _ in range(4):
+            estimator.add_exchange(1_000_000, 1_010_000, 1_012_000, 1_004_000)
+        for _ in range(4):
+            # t1=1s, t2=+30ms, t3=+32ms, t4=+52ms -> RTT=50ms, offset=9ms
+            # queueing on the way back shifts t4; use offset 30ms sample:
+            estimator.add_exchange(2_000_000, 2_030_000, 2_032_000, 2_052_000)
+        self.assertEqual(estimator.sample_count, 8)
+        self.assertAlmostEqual(estimator.offset_us, 9_000)
 
 
 class ClientPacketHandlingTests(unittest.TestCase):
@@ -74,13 +96,28 @@ class ClientPacketHandlingTests(unittest.TestCase):
             self.assertIn(1, client.pending)
 
 
+class MetricsHelperTests(unittest.TestCase):
+    """Late-drop counting helpers used by the experiment harness."""
+
+    def test_late_drop_counting(self):
+        events = [
+            {"event": "deadline_miss", "command_id": 5,
+             "reason": "packet_arrived_after_deadline"},
+            {"event": "deadline_miss", "command_id": 6, "reason": "not_synchronized"},
+            {"event": "command_buffered", "command_id": 5,
+             "local_time_us": 200, "deadline_server_us": 100},
+            {"event": "action_executed", "command_id": 5,
+             "local_time_us": 200, "deadline_server_us": 100},
+        ]
+        self.assertEqual(count_late_drops(events), 1)
+        # Command 5 was both late-dropped and executed -> counts once.
+        self.assertEqual(count_late_executed(events), 1)
+
+
 class FourClientEndToEndTests(unittest.TestCase):
     def test_four_clients_execute_each_command_once(self):
         with tempfile.TemporaryDirectory() as folder:
-            probe = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-            probe.bind(("127.0.0.1", 0))
-            port = probe.getsockname()[1]
-            probe.close()
+            port = free_port()
             server = SyncTechServer(
                 port=port, client_count=4, command_count=50,
                 lead_ms=300, spacing_ms=2, interval_ms=300,

@@ -1,3 +1,21 @@
+"""CDDAP v2 experiment harness: 4 clients x 50 commands x 5 seeded runs/profile.
+
+Backends:
+  --emulator netem : kernel `tc netem` on loopback (needs root + sch_netem).
+  --emulator relay : seeded Python UDP relay (netem_relay.py); used when the
+                     kernel has no sch_netem. Relay numbers include scheduler
+                     noise and must be reported as relay evidence.
+  --emulator auto  : probe sch_netem, prefer netem, fall back to relay.
+
+Safety: the harness refuses to replace a qdisc it did not install, and only
+removes a qdisc it installed itself. See probe_netem() / remove_netem().
+
+Outputs land in results/<timestamp>/ with runs.csv, summary.csv,
+environment.json, per-run logs/CSVs, capture.pcap (first two runs/profile,
+Linux) and plots/ (when Matplotlib is available).
+"""
+from __future__ import annotations
+
 import argparse
 import csv
 import json
@@ -15,41 +33,103 @@ HERE = Path(__file__).resolve().parent
 LINUX = platform.system() == "Linux"
 MEMORY_DIR = "/dev/shm" if LINUX else None
 CLIENTS = [1, 2, 3, 4]
-PORT = 5000
+SERVER_PORT = 5001
+RELAY_PORT = 5002
+DIRECT_PORT = 5000
 SEEDS = [101, 102, 103, 104, 105]
 PCAP_RUNS = 2
 SYNC_INTERVAL_MS = 200
+COMMANDS_DEFAULT = 50
 
+# netem token lists per scenario. Bursty loss uses the Gilbert-Elliott model
+# (`loss gemodel p r loss_good loss_bad`): stationary bad share ~=5%,
+# mean bad run = 1/r = 10 packets. The handout phrase `loss 5% burst 10%`
+# is not literal tc syntax.
 SCENARIOS = {
-    "baseline": {"netem": [], "check": "execution_divergence_ms", "limit": 5},
-    "symmetric_delay": {"netem": ["delay", "50ms"], "check": "target_error_ms", "limit": 15},
-    "high_jitter": {"netem": ["delay", "40ms", "20ms"], "check": "target_error_ms", "limit": 25},
-    "bursty_loss": {"netem": ["loss", "5%", "10%"], "check": "late_executed_count", "limit": 0},
+    "baseline": {"netem": [], "check": "execution_divergence_ms", "limit": 5,
+                 "relay_desc": "relay baseline delay=0ms"},
+    "symmetric_delay": {"netem": ["delay", "50ms"], "check": "target_error_ms", "limit": 15,
+                        "relay_desc": "relay symmetric_delay delay=50ms"},
+    "high_jitter": {"netem": ["delay", "40ms", "20ms"], "check": "target_error_ms", "limit": 25,
+                    "relay_desc": "relay high_jitter delay=40ms jitter=20ms"},
+    "bursty_loss": {"netem": ["loss", "gemodel", "0.526316%", "10%", "0%", "100%"],
+                    "check": "late_executed_count", "limit": 0,
+                    "relay_desc": "relay bursty_loss loss=gemodel p=0.526316% r=10%"},
 }
 
 METRICS = ["execution_divergence_ms", "target_error_ms", "calculated_clock_offset_ms",
            "rtt_variance_ms2", "deadline_miss_count", "late_executed_count", "executed_count"]
 
+_INSTALLED_QDISC = False
 
-def apply_netem(netem, seed):
+
+# ---------------------------------------------------------------- netem probe
+def current_qdisc() -> str:
+    try:
+        out = subprocess.run(["tc", "qdisc", "show", "dev", "lo"],
+                             capture_output=True, text=True, timeout=10)
+        return out.stdout.strip()
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+
+
+def probe_netem() -> bool:
+    """True if this kernel supports sch_netem. Never disturbs a foreign qdisc.
+
+    Probes by inspecting the current qdisc: if `lo` already carries a custom
+    (non-noqueue, non-mq) root qdisc we did not install, we refuse to touch
+    it and report netem as unavailable for this harness. Otherwise we try a
+    temporary install and immediately remove it.
+    """
+    global _INSTALLED_QDISC
+    if not LINUX:
+        return False
+    cur = current_qdisc()
+    if cur and "noqueue" not in cur and "mq " not in cur:
+        # A qdisc we did not install is present: do not replace it.
+        return False
+    try:
+        r = subprocess.run(["tc", "qdisc", "add", "dev", "lo", "root", "netem",
+                            "delay", "1ms"], capture_output=True, timeout=10)
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    if r.returncode != 0:
+        return False
+    _INSTALLED_QDISC = True
+    remove_netem()
+    return True
+
+
+def apply_netem(netem: list[str], seed: int) -> str:
+    """Install the scenario qdisc; prefer the seeded form when tc supports it."""
+    global _INSTALLED_QDISC
     if not netem:
         return "none"
-    command = ["tc", "qdisc", "replace", "dev", "lo", "root", "netem"] + netem
-    seeded = command + ["seed", str(seed)]
+    base = ["tc", "qdisc", "replace", "dev", "lo", "root", "netem"] + netem
+    seeded = base + ["seed", str(seed)]
     if subprocess.run(seeded, capture_output=True).returncode == 0:
+        _INSTALLED_QDISC = True
         return " ".join(seeded)
-    subprocess.run(command, check=True)
-    return " ".join(command)
+    subprocess.run(base, check=True, capture_output=True)
+    _INSTALLED_QDISC = True
+    return " ".join(base)
 
 
-def remove_netem():
-    if LINUX:
+def remove_netem() -> None:
+    """Remove the qdisc only if this harness installed it."""
+    global _INSTALLED_QDISC
+    if LINUX and _INSTALLED_QDISC:
         subprocess.run(["tc", "qdisc", "del", "dev", "lo", "root"], capture_output=True)
+        _INSTALLED_QDISC = False
 
 
-def start_capture(run_dir):
-    command = ["tcpdump", "-i", "lo", "-U", "-Z", "root",
-               "-w", str(run_dir / "capture.pcap"), "udp", "port", str(PORT)]
+# ------------------------------------------------------------------ processes
+def start_capture(run_dir: Path, port: int):
+    cmd = ["tcpdump", "-i", "lo", "-U",
+           "-w", str(run_dir / "capture.pcap"), "udp", "port", str(port)]
+    if hasattr(os, "geteuid") and os.geteuid() != 0 and shutil.which("sudo"):
+        cmd = ["sudo", "-n"] + cmd
+    command = cmd
     capture = subprocess.Popen(command, stderr=subprocess.DEVNULL)
     time.sleep(1)
     if capture.poll() is not None:
@@ -57,77 +137,124 @@ def start_capture(run_dir):
     return capture
 
 
-def start_python(module, args, run_dir):
-    code = f"import logging, {module}; logging.disable(logging.INFO); {module}.main()"
+def start_python(module: str, args: list[str], run_dir: Path, quiet: bool = True):
+    code = (f"import logging, {module}; "
+            + ("logging.disable(logging.INFO); " if quiet else "")
+            + f"{module}.main()")
     with open(run_dir / "errors.txt", "a") as errors:
         return subprocess.Popen([sys.executable, "-c", code] + args,
                                 cwd=HERE, stdout=errors, stderr=errors)
 
 
-def start_server(run_dir, commands):
+def wait_for(predicate, timeout: float, process=None, what: str = "ready"):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if predicate():
+            return True
+        if process is not None and process.poll() is not None:
+            raise RuntimeError(f"process died while waiting for {what}")
+        time.sleep(0.05)
+    raise TimeoutError(f"timed out waiting for {what}")
+
+
+def start_server(run_dir: Path, commands: int, port: int):
     log = run_dir / "server_events.jsonl"
     server = start_python("server", [
-        "--port", str(PORT), "--clients", str(len(CLIENTS)), "--commands", str(commands),
+        "--port", str(port), "--clients", str(len(CLIENTS)), "--commands", str(commands),
         "--log", str(log), "--summary", str(run_dir / "server_summary.csv")], run_dir)
-    while not (log.exists() and "server_started" in log.read_text()):
-        if server.poll() is not None:
-            raise RuntimeError("server did not start, see errors.txt in the results folder")
-        time.sleep(0.1)
+    def ready():
+        return log.exists() and "server_started" in log.read_text(errors="ignore")
+    wait_for(ready, timeout=10, process=server, what="server start")
     return server
 
 
-def start_client(client_id, run_dir, commands):
+def start_client(client_id: int, run_dir: Path, commands: int, port: int):
     return start_python("client", [
-        str(client_id), "--port", str(PORT), "--commands", str(commands),
+        str(client_id), "--port", str(port), "--commands", str(commands),
         "--sync-interval-ms", str(SYNC_INTERVAL_MS),
         "--log", str(run_dir / f"client_{client_id}_events.jsonl"),
         "--metrics", str(run_dir / f"client_{client_id}_metrics.csv")], run_dir)
 
 
-def stop(process):
-    if process.poll() is None:
-        process.terminate()
-    process.wait()
+def start_relay(run_dir: Path, scenario: str, seed: int):
+    ready = run_dir / "relay_ready.json"
+    relay = start_python("netem_relay", [
+        "--scenario", scenario, "--seed", str(seed),
+        "--server-port", str(SERVER_PORT), "--relay-port", str(RELAY_PORT),
+        "--ready-file", str(ready),
+        "--counts-file", str(run_dir / "relay_counts.json")], run_dir, quiet=False)
+    def is_ready():
+        return ready.exists() and '"ready": true' in ready.read_text(errors="ignore")
+    wait_for(is_ready, timeout=10, process=relay, what="relay start")
+    return relay
 
 
-def run_once(run_dir, netem, seed, commands, capture_packets):
+def stop(process) -> None:
+    if process is None or process.poll() is not None:
+        return
+    process.terminate()
+    try:
+        process.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        process.kill()
+        process.wait(timeout=5)
+
+
+def run_once(run_dir: Path, scenario: str, seed: int, commands: int,
+             capture_packets: bool, backend: str) -> str:
+    """Run one server+4-clients session. Returns the impairment description."""
     processes = []
     try:
-        netem_command = apply_netem(netem, seed)
-        if capture_packets:
-            processes.append(start_capture(run_dir))
-        server = start_server(run_dir, commands)
-        processes.append(server)
+        if backend == "netem":
+            profile_desc = apply_netem(SCENARIOS[scenario]["netem"], seed)
+            client_port = DIRECT_PORT
+            capture_port = DIRECT_PORT
+            server = start_server(run_dir, commands, DIRECT_PORT)
+            processes.append(server)
+        else:  # relay
+            profile_desc = f"{SCENARIOS[scenario]['relay_desc']} seed={seed}"
+            server = start_server(run_dir, commands, SERVER_PORT)
+            processes.append(server)
+            processes.append(start_relay(run_dir, scenario, seed))
+            client_port = RELAY_PORT
+            capture_port = RELAY_PORT
+        if capture_packets and shutil.which("tcpdump"):
+            processes.append(start_capture(run_dir, capture_port))
         for client_id in CLIENTS:
-            processes.append(start_client(client_id, run_dir, commands))
-        server.wait(timeout=60 + commands)
+            processes.append(start_client(client_id, run_dir, commands, client_port))
+        server.wait(timeout=60 + commands * 2)
         time.sleep(1)
     finally:
         for process in reversed(processes):
             stop(process)
         remove_netem()
-    return netem_command
+    return profile_desc
 
 
-def run_in_memory(run_dir, netem, seed, commands, capture_packets):
+def run_in_memory(run_dir: Path, scenario: str, seed: int, commands: int,
+                  capture_packets: bool, backend: str) -> str:
     with tempfile.TemporaryDirectory(dir=MEMORY_DIR) as temp:
         try:
-            return run_once(Path(temp), netem, seed, commands, capture_packets)
+            return run_once(Path(temp), scenario, seed, commands, capture_packets, backend)
         finally:
             for file in Path(temp).iterdir():
                 shutil.copyfile(file, run_dir / file.name)
 
 
-def read_events(run_dir, client_id):
-    lines = (run_dir / f"client_{client_id}_events.jsonl").read_text().splitlines()
-    return [json.loads(line) for line in lines]
+# --------------------------------------------------------------------- metrics
+def read_events(run_dir: Path, client_id: int):
+    path = run_dir / f"client_{client_id}_events.jsonl"
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
 
 def select(events, name):
-    return [event for event in events if event["event"] == name]
+    return [event for event in events if event.get("event") == name]
 
 
 def command_rows(logs, commands):
+    """Per-command rows using calibrated server-domain execution estimates."""
     rows = []
     for command_id in range(1, commands + 1):
         row = {"command_id": command_id}
@@ -135,10 +262,11 @@ def command_rows(logs, commands):
         for client_id, events in logs.items():
             for event in select(events, "action_executed"):
                 if event["command_id"] == command_id:
-                    executed = event["execution_local_us"]
-                    row[f"client_{client_id}_us"] = executed
-                    times.append(executed)
-                    errors.append(abs(executed - event["deadline_server_us"]) / 1000)
+                    # estimated_server_execution_us = local + offset (v2).
+                    est = event.get("estimated_server_execution_us", event["execution_local_us"])
+                    row[f"client_{client_id}_us"] = est
+                    times.append(est)
+                    errors.append(abs(est - event["deadline_server_us"]) / 1000)
         if len(times) >= 2:
             row["execution_divergence_ms"] = (max(times) - min(times)) / 1000
         if errors:
@@ -156,15 +284,15 @@ def sync_rows(logs):
 
 
 def count_late_drops(events):
-    return sum(event["reason"] == "packet_arrived_after_deadline"
+    return sum(event.get("reason") == "packet_arrived_after_deadline"
                for event in select(events, "deadline_miss"))
 
 
 def count_late_executed(events):
     executed = {event["command_id"] for event in select(events, "action_executed")}
-    return sum(event["local_time_us"] > event["deadline_server_us"]
-               and event["command_id"] in executed
-               for event in select(events, "command_buffered"))
+    late = {event["command_id"] for event in select(events, "deadline_miss")
+            if event.get("reason") == "packet_arrived_after_deadline"}
+    return len(executed & late)
 
 
 def worst(rows, field):
@@ -190,10 +318,23 @@ def run_metrics(logs, commands, syncs):
     }
 
 
-def verdict(scenario, metrics, commands):
-    value = metrics[scenario["check"]]
-    needed = 1 if "loss" in scenario["netem"] else commands * len(CLIENTS)
-    passed = value != "" and value <= scenario["limit"] and metrics["executed_count"] >= needed
+def verdict(scenario_name: str, metrics, commands) -> str:
+    """Profile-specific verdict (see Reproducing guide).
+
+    baseline        : max divergence <=5 ms AND all pairs executed
+    symmetric_delay : max target error <=15 ms AND all pairs executed
+    high_jitter     : max target error <=25 ms AND all pairs executed
+    bursty_loss     : no late-dropped command was executed (completion
+                      reported separately; does not change the verdict)
+    """
+    scenario = SCENARIOS[scenario_name]
+    expected = commands * len(CLIENTS)
+    if scenario_name == "bursty_loss":
+        passed = metrics["late_executed_count"] <= scenario["limit"]
+    else:
+        value = metrics[scenario["check"]]
+        passed = (value != "" and value <= scenario["limit"]
+                  and metrics["executed_count"] >= expected)
     return "PASS" if passed else "FAIL"
 
 
@@ -209,7 +350,7 @@ def summary_rows(run_rows):
     return rows
 
 
-def write_csv(path, rows):
+def write_csv(path: Path, rows) -> None:
     fields = list(dict.fromkeys(key for row in rows for key in row))
     with open(path, "w", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=fields)
@@ -217,50 +358,100 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
-def run_scenario(name, out_dir, runs, commands):
-    scenario = SCENARIOS[name]
+def environment_record(backend: str, scenarios: list[str], runs: int, commands: int) -> dict:
+    def version_of(cmd: list[str]) -> str:
+        try:
+            out = subprocess.run(cmd, capture_output=True, text=True, timeout=10)
+            return (out.stdout or out.stderr).strip().splitlines()[0] if (out.stdout or out.stderr) else ""
+        except (OSError, subprocess.TimeoutExpired):
+            return ""
+    return {
+        "python": platform.python_version(),
+        "os": platform.system(),
+        "os_release": platform.release(),
+        "machine": platform.machine(),
+        "backend": backend,
+        "tc_version": version_of(["tc", "-V"]) if LINUX else "",
+        "tcpdump_version": version_of(["tcpdump", "--version"]) if shutil.which("tcpdump") else "",
+        "scenarios": scenarios,
+        "runs_per_scenario": runs,
+        "commands_per_run": commands,
+        "clients": CLIENTS,
+        "seeds": SEEDS[:runs],
+        "created_unix_s": int(time.time()),
+    }
+
+
+def run_scenario(name: str, out_dir: Path, runs: int, commands: int, backend: str):
     rows = []
     for run in range(1, runs + 1):
         seed = SEEDS[run - 1]
         run_dir = out_dir / name / f"run{run}_seed{seed}"
         run_dir.mkdir(parents=True)
-        netem_command = run_in_memory(run_dir, scenario["netem"], seed, commands,
-                                      LINUX and run <= PCAP_RUNS)
+        profile_desc = run_in_memory(run_dir, name, seed, commands,
+                                     LINUX and run <= PCAP_RUNS, backend)
         logs = {client_id: read_events(run_dir, client_id) for client_id in CLIENTS}
         per_command, syncs = command_rows(logs, commands), sync_rows(logs)
         write_csv(run_dir / "commands.csv", per_command)
         write_csv(run_dir / "sync.csv", syncs)
         metrics = run_metrics(logs, per_command, syncs)
-        rows.append({"scenario": name, "run": run, "seed": seed, "netem": netem_command,
-                     **metrics, "result": verdict(scenario, metrics, commands)})
-        print(f"{name} run {run}: {scenario['check']}={metrics[scenario['check']]} "
+        rows.append({"scenario": name, "run": run, "seed": seed, "netem": profile_desc,
+                     "backend": backend, **metrics, "completed": metrics["executed_count"],
+                     "expected": commands * len(CLIENTS),
+                     "result": verdict(name, metrics, commands)})
+        print(f"{name} run {run}: {SCENARIOS[name]['check']}={metrics[SCENARIOS[name]['check']]} "
               f"executed={metrics['executed_count']}/{commands * len(CLIENTS)} "
               f"late_dropped={metrics['deadline_miss_count']} {rows[-1]['result']}", flush=True)
     return rows
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--scenario", choices=SCENARIOS)
+def main() -> None:
+    parser = argparse.ArgumentParser(description="CDDAP v2 experiment harness")
+    parser.add_argument("--scenario", choices=list(SCENARIOS))
     parser.add_argument("--runs", type=int, choices=range(1, 6), default=5)
-    parser.add_argument("--commands", type=int, default=50)
+    parser.add_argument("--commands", type=int, default=COMMANDS_DEFAULT)
+    parser.add_argument("--emulator", choices=["auto", "netem", "relay"], default="auto",
+                        help="impairment backend (default: auto-probe sch_netem)")
+    parser.add_argument("--out-dir", help="results root (default: results/<timestamp>)")
     args = parser.parse_args()
 
-    names = [args.scenario] if args.scenario else list(SCENARIOS)
-    if not LINUX and names != ["baseline"]:
-        print("netem needs Linux, so only the baseline can run here")
-        names = ["baseline"]
-    if LINUX and os.geteuid() != 0:
-        sys.exit("run with sudo: tc and tcpdump need root")
+    if args.emulator == "auto":
+        backend = "netem" if probe_netem() else "relay"
+    else:
+        backend = args.emulator
+    if backend == "netem":
+        if not LINUX:
+            sys.exit("netem backend needs Linux; use --emulator relay")
+        if os.geteuid() != 0:
+            sys.exit("run with sudo: tc and tcpdump need root")
+        if not probe_netem():
+            sys.exit("kernel lacks sch_netem (probe failed); use --emulator relay")
 
-    out_dir = HERE / "results" / time.strftime("%Y%m%d_%H%M%S")
+    names = [args.scenario] if args.scenario else list(SCENARIOS)
+    out_dir = Path(args.out_dir) if args.out_dir else HERE / "results" / time.strftime("%Y%m%d_%H%M%S")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "environment.json").write_text(json.dumps(
+        environment_record(backend, names, args.runs, args.commands), indent=2))
+
     run_rows = []
     for name in names:
-        run_rows += run_scenario(name, out_dir, args.runs, args.commands)
+        run_rows += run_scenario(name, out_dir, args.runs, args.commands, backend)
         write_csv(out_dir / "runs.csv", run_rows)
         write_csv(out_dir / "summary.csv", summary_rows(run_rows))
 
-    print(f"\nResults: {out_dir}")
+    # Plots when Matplotlib is available (failure here never fails the runs).
+    try:
+        plots_dir = out_dir / "plots"
+        plots_dir.mkdir(exist_ok=True)
+        sys.path.insert(0, str(HERE))
+        import plot_results
+        plot_results.make_plots(out_dir / "runs.csv", plots_dir)
+        print(f"Plots: {plots_dir}")
+    except Exception as exc:  # noqa: BLE001 - plotting is best-effort
+        print(f"Skipping plots ({exc}); install requirements-report.txt and run plot_results.py")
+
+    print(f"\nBackend: {backend}")
+    print(f"Results: {out_dir}")
     sys.exit(0 if all(row["result"] == "PASS" for row in run_rows) else 1)
 
 

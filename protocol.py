@@ -1,4 +1,4 @@
-"""SyncTech v1 wire format, shared by the server and clients.
+"""CDDAP v2 wire format, shared by the server and clients.
 
 The header is exactly 13 bytes, in network byte order:
   byte 0      : version (high 4 bits) + message type (low 4 bits)
@@ -7,6 +7,16 @@ The header is exactly 13 bytes, in network byte order:
   bytes 4-11  : timestamp in microseconds since the Unix epoch
   byte 12     : action command
 The remaining bytes (if any) are the payload. Entire datagram <= 256 bytes.
+
+Type-specific payloads (v2):
+  SYNC_REPLY     : 8 bytes, unsigned 64-bit server receive time t2 (!Q)
+  ACTION_CONFIRM : 8 bytes, signed 64-bit offset_us estimate (!q);
+                   server-domain execution time = timestamp + offset_us
+  SYNC_REQ       : no payload
+  EXECUTE_AT     : no payload
+
+Receivers reject unknown versions/types, invalid sizes, and wrong
+type-specific payload lengths (see validate_payload_lengths).
 """
 from __future__ import annotations
 
@@ -16,7 +26,7 @@ import time
 HEADER_FMT = "!BBHQB"
 HEADER_SIZE = struct.calcsize(HEADER_FMT)
 MAX_PACKET_SIZE = 256
-VERSION = 1
+VERSION = 2
 
 SYNC_REQ = 0
 SYNC_REPLY = 1
@@ -29,6 +39,14 @@ TYPE_NAMES = {
     ACTION_CONFIRM: "ACTION_CONFIRM",
 }
 
+# Exact payload lengths enforced per message type in v2.
+EXPECTED_PAYLOAD_SIZES = {
+    SYNC_REQ: 0,
+    SYNC_REPLY: 8,
+    EXECUTE_AT: 0,
+    ACTION_CONFIRM: 8,
+}
+
 
 def now_us() -> int:
     """Wall-clock timestamp, microseconds since the Unix epoch."""
@@ -37,9 +55,9 @@ def now_us() -> int:
 
 def pack(msg_type: int, client_id: int, seq: int, timestamp: int,
          command: int = 0, payload: bytes = b"") -> bytes:
-    """Serialize a single SyncTech datagram.
+    """Serialize a single CDDAP datagram.
 
-    `seq` is the command ID for EXECUTE_AT and ACTION_CONFIRM.  All three
+    `seq` is the command ID for EXECUTE_AT and ACTION_CONFIRM. All three
     transmissions of the same command must use exactly the same ID.
     """
     if not isinstance(payload, bytes):
@@ -62,7 +80,7 @@ def pack(msg_type: int, client_id: int, seq: int, timestamp: int,
 
 
 def unpack(data: bytes) -> dict:
-    """Validate and deserialize one SyncTech datagram."""
+    """Validate and deserialize one CDDAP datagram."""
     if not HEADER_SIZE <= len(data) <= MAX_PACKET_SIZE:
         raise ValueError("invalid packet size")
     vt, client_id, seq, ts, cmd = struct.unpack(HEADER_FMT, data[:HEADER_SIZE])
@@ -82,18 +100,49 @@ def unpack(data: bytes) -> dict:
     }
 
 
+def validate_payload_lengths(msg: dict) -> None:
+    """Reject packets whose payload length does not match the v2 type spec."""
+    expected = EXPECTED_PAYLOAD_SIZES[msg["type"]]
+    actual = len(msg["payload"])
+    if actual != expected:
+        raise ValueError(
+            f"{TYPE_NAMES[msg['type']]} payload must be {expected} bytes, got {actual}")
+
+
+def pack_sync_reply(seq: int, t3: int, t2: int) -> bytes:
+    """Server -> client sync reply: timestamp carries t3, payload carries t2."""
+    return pack(SYNC_REPLY, 0, seq, t3, payload=struct.pack("!Q", t2))
+
+
 def pack_execute_at(command_id: int, execute_at_us: int, command: int = 1) -> bytes:
     """Create a future-deadline command (server sends with client ID 0)."""
     return pack(EXECUTE_AT, 0, command_id, execute_at_us, command)
 
 
 def pack_action_confirm(client_id: int, command_id: int,
-                        executed_at_us: int, command: int = 1) -> bytes:
-    """Create a client's execution confirmation in its *local* clock domain.
+                        executed_at_us: int, command: int = 1,
+                        offset_us: float = 0.0) -> bytes:
+    """Create a client's execution confirmation (v2, offset-bearing).
 
-    An independently calibrated offset is required before the server can
-    compare timestamps from machines with different clocks. See server.py.
+    `executed_at_us` is the actual execution instant in the client's
+    *local* clock domain. The signed 64-bit payload carries the offset
+    estimate used at execution (server clock minus client clock), so the
+    server computes the estimated server-domain execution time as
+    `executed_at_us + offset_us`. The value is client-reported and
+    unauthenticated; it is a measurement aid, not proof against a faulty
+    or malicious client.
     """
     if client_id == 0:
         raise ValueError("ACTION_CONFIRM must have non-zero client_id")
-    return pack(ACTION_CONFIRM, client_id, command_id, executed_at_us, command)
+    return pack(ACTION_CONFIRM, client_id, command_id, executed_at_us, command,
+                payload=struct.pack("!q", int(round(offset_us))))
+
+
+def unpack_offset_us(msg: dict) -> int:
+    """Extract the signed offset payload from an ACTION_CONFIRM message."""
+    if msg["type"] != ACTION_CONFIRM:
+        raise ValueError("offset payload only exists on ACTION_CONFIRM")
+    if len(msg["payload"]) != 8:
+        raise ValueError("ACTION_CONFIRM payload must be 8 bytes")
+    (offset,) = struct.unpack("!q", msg["payload"])
+    return offset

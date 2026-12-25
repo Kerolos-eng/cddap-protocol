@@ -1,0 +1,31 @@
+{
+  "python": "3.12.3",
+  "os": "Linux",
+  "os_release": "6.18.38+",
+  "machine": "aarch64",
+  "backend": "relay",
+  "tc_version": "tc utility, iproute2-6.1.0, libbpf 1.3.0",
+  "tcpdump_version": "tcpdump version 4.99.4",
+  "scenarios": [
+    "baseline",
+    "symmetric_delay",
+    "high_jitter",
+    "bursty_loss"
+  ],
+  "runs_per_scenario": 5,
+  "commands_per_run": 50,
+  "clients": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "created_unix_s": 1798220970
+}

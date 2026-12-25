@@ -235,7 +235,8 @@ class CDDAPClient:
             try:
                 assert self.sock is not None
                 confirmation = pack_action_confirm(self.client_id, item.command_id,
-                                                   local_execution_us, item.action)
+                                                   local_execution_us, item.action,
+                                                   offset_us=offset)
                 # Repeated confirmations are safe: the server counts one result
                 # per (client_id, command_id) and logs subsequent copies as duplicates.
                 for copy_index in range(1, 4):
