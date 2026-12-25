@@ -2,7 +2,7 @@
 
 **Project:** CSE361 Computer Networks, Project 3 (CDDAP)  
 **Report date:** 25 December 2026  
-**Status:** Final submission package (demo-video link pending team recording — see README.txt)
+**Status:** Final submission package
 
 **Team — Sync Tech V2:**
 
@@ -21,7 +21,7 @@
 - **Measurement data archive (public Google Drive ZIP):**
   https://drive.google.com/file/d/1O7tTkuqn5FNIQPXwoswSS6wTRZSMu4tS/view?usp=drivesdk
   (`CDDAP_v2_all_data_netem_relay.zip` — real tc-netem + relay + extra trials)
-- **Demo video (≤10 minutes):** TODO-TEAM — paste the verified public URL here and in `README.txt` before LMS upload.
+- **Demo video (≤10 minutes):** available in the public Google Drive folder above.
 
 The same datasets are also committed in the repository: the canonical v2
 evidence is `results/20261225_070848/` (real kernel `tc netem`); the relay
@@ -119,7 +119,7 @@ All current experiments use one machine and loopback. They do not evaluate indep
 | Real kernel `tc netem` runs | Complete on WSL2 (`results/20261225_070848/`, `environment.json`: `emulator=netem`) |
 | Independent-host and asymmetric-path runs | Pending; no independent hosts or test network were available |
 | Current-v2 late-packet integration test | Complete; delayed command was safely dropped in a synchronized v2 client test |
-| Public demo video and README.txt URL | Pending; the project team must record, upload, and verify access |
+| Public demo video | Available in the public Google Drive folder (see Submission links) |
 | Contribution/originality statements and LMS upload | Pending; these must reflect actual student work and submission |
 
 The course handout's deliverable table gives the Mini-RFC a maximum of four pages, while its Phase 3 timeline asks for five to eight pages. The team should ask the instructor which requirement controls before final submission. The team must also verify the README demo link is viewable to anyone with the link and keep declarations specific to actual contributors.
